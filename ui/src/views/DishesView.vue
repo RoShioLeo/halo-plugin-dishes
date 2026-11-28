@@ -837,14 +837,14 @@ watch(
   justify-content: center;
   width: 20px;
   height: 20px;
-  color: var(--ls-dishes-ink, #29292e);
+  color: var(--ls-dishes-ink);
 }
 .dish-boolean svg {
   width: 16px;
   height: 16px;
 }
 .dish-boolean.is-false {
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   opacity: 0.5;
 }
 /* 不依赖 Uno 原子类：控制台里 w-68等可能未生成，侧栏会撑满整行导致右侧列表被挤出视口 */
@@ -872,7 +872,7 @@ watch(
 }
 
 .dishes-page :deep(.halo-card) {
-  border-radius: 8px;
+  border-radius: var(--ls-radius-control);
 }
 
 .dishes-sidebar :deep(.halo-card) {
@@ -889,7 +889,7 @@ watch(
 }
 
 .toolbar-btn {
-  border-radius: 8px;
+  border-radius: var(--ls-radius-control);
   font-weight: 500;
 }
 
@@ -898,17 +898,17 @@ watch(
 }
 
 .op-btn {
-  border-radius: 4px;
+  border-radius: var(--ls-radius-control);
 }
 
 .dish-thumb {
   flex: 0 0 auto;
   width: 48px;
   height: 48px;
-  border-radius: 8px;
+  border-radius: var(--ls-radius-control);
   overflow: hidden;
-  background: var(--ls-dishes-soft, #f7f7f8);
-  border: 1px solid var(--ls-dishes-line, #e8e8eb);
+  background: var(--ls-dishes-soft);
+  border: 1px solid var(--ls-dishes-line);
   box-sizing: border-box;
 }
 
@@ -929,30 +929,30 @@ watch(
 .dish-thumb__letter {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   line-height: 1;
 }
 
 .dishes-toolbar {
-  background: var(--ls-dishes-soft, #f7f7f8);
+  background: var(--ls-dishes-soft);
 }
 
 .dishes-table-head {
-  background: var(--ls-dishes-soft, #f7f7f8);
-  border-color: var(--ls-dishes-line, #e8e8eb);
-  color: var(--ls-dishes-muted, #6b6b75);
+  background: var(--ls-dishes-soft);
+  border-color: var(--ls-dishes-line);
+  color: var(--ls-dishes-muted);
 }
 
 .dish-name {
-  color: var(--ls-dishes-ink, #29292e);
+  color: var(--ls-dishes-ink);
 }
 
 .dish-meta {
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
 }
 
 .dish-row:hover {
-  background: var(--ls-dishes-soft, #f7f7f8);
+  background: var(--ls-dishes-soft);
 }
 
 .dishes-toolbar-row,

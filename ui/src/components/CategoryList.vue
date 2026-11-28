@@ -142,7 +142,7 @@ function handleSorted() {
 }
 
 .category-entity:hover {
-  background: var(--ls-dishes-soft, #f7f7f8);
+  background: var(--ls-dishes-soft);
 }
 
 .category-drag-handle {
@@ -154,7 +154,7 @@ function handleSorted() {
   justify-content: center;
   width: 16px;
   cursor: move;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   opacity: 0;
 }
 
@@ -231,15 +231,15 @@ function handleSorted() {
 .count-badge {
   display: inline-flex;
   align-items: center;
-  background: var(--ls-dishes-soft, #f7f7f8);
-  border-radius: 4px;
-  color: var(--ls-dishes-muted, #6b6b75);
-  font-size: 11px;
+  background: var(--ls-dishes-soft);
+  border-radius: var(--ls-radius-control);
+  color: var(--ls-dishes-muted);
+  font-size: var(--ls-label-font-size);
   padding: 4px 8px;
 }
 
 .new-category-btn {
-  border-radius: 8px;
+  border-radius: var(--ls-radius-control);
   font-weight: 500;
 }
 </style>

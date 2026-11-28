@@ -23,6 +23,11 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    doFirst {
+        // Install Mockito before the JVM starts; Windows sandboxes can block self-attach.
+        def mockitoAgent = classpath.files.find { it.name.startsWith('mockito-core-') && it.name.endsWith('.jar') }
+        if (mockitoAgent != null) jvmArgs "-javaagent:${mockitoAgent.absolutePath}"
+    }
 }
 
 java {

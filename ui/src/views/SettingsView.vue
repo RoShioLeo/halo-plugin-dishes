@@ -442,8 +442,8 @@ onMounted(() => {
 }
 .settings-schedule-error {
   margin: 0;
-  color: var(--ls-dishes-danger, #b91c1c);
-  font-size: 13px;
+  color: var(--ls-dishes-danger);
+  font-size: var(--ls-control-font-size);
 }
 .settings-card {
   box-shadow: none;
@@ -455,14 +455,14 @@ onMounted(() => {
 }
 
 .settings-card :deep(.card-header) {
-  background: var(--ls-dishes-surface, #fff);
+  background: var(--ls-dishes-surface);
 }
 
 .settings-tabs {
   display: flex;
   overflow-x: auto;
-  border-bottom: 1px solid var(--ls-dishes-line, #e8e8eb);
-  background: var(--ls-dishes-surface, #fff);
+  border-bottom: 1px solid var(--ls-dishes-line);
+  background: var(--ls-dishes-surface);
 }
 
 .settings-tab {
@@ -472,18 +472,18 @@ onMounted(() => {
   min-height: 48px;
   padding: 16px;
   font-size: 0.875rem;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   cursor: pointer;
 }
 
 .settings-tab--active {
-  color: var(--ls-dishes-gold, #946d12);
+  color: var(--ls-dishes-gold);
   font-weight: 500;
-  box-shadow: inset 0 -2px 0 var(--ls-dishes-highlight, #e7b63e);
+  box-shadow: inset 0 -2px 0 var(--ls-dishes-highlight);
 }
 
 .settings-tab:focus-visible {
-  outline: 2px solid var(--ls-dishes-gold, #946d12);
+  outline: 2px solid var(--ls-dishes-gold);
   outline-offset: -4px;
 }
 
@@ -492,7 +492,7 @@ onMounted(() => {
 }
 
 .settings-loading {
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   font-size: 0.875rem;
   padding: 0.5rem 0;
 }
@@ -507,20 +507,20 @@ onMounted(() => {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--ls-dishes-ink, #29292e);
+  color: var(--ls-dishes-ink);
 }
 
 .settings-subtitle {
   margin: 0.25rem 0 0;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--ls-dishes-ink, #29292e);
+  color: var(--ls-dishes-ink);
 }
 
 .settings-desc {
   margin: 0;
   font-size: 0.875rem;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
 }
 
 .settings-mode-list {
@@ -533,8 +533,8 @@ onMounted(() => {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  border: 1px solid var(--ls-dishes-line, #e8e8eb);
-  border-radius: 8px;
+  border: 1px solid var(--ls-dishes-line);
+  border-radius: var(--ls-radius-control);
   padding: 0.625rem 0.75rem;
 }
 
@@ -549,7 +549,7 @@ onMounted(() => {
 
 .settings-mode-desc {
   font-size: 0.8125rem;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
 }
 
 .settings-field {
@@ -567,13 +567,13 @@ onMounted(() => {
 .settings-logo-preview-wrap {
   width: 40px;
   height: 40px;
-  border-radius: 8px;
+  border-radius: var(--ls-radius-control);
   border: 1px solid rgb(212 212 216);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #fff;
+  background: var(--ls-paper);
 }
 
 .settings-logo-preview {
@@ -583,8 +583,8 @@ onMounted(() => {
 }
 
 .settings-logo-placeholder {
-  font-size: 10px;
-  color: #6b6b75;
+  font-size: var(--ls-label-font-size);
+  color: var(--ls-muted);
 }
 
 .settings-logo-actions {
@@ -595,36 +595,36 @@ onMounted(() => {
 .settings-field-label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--ls-dishes-ink, #29292e);
+  color: var(--ls-dishes-ink);
 }
 
 .settings-input {
   height: 2.25rem;
   border: 1px solid rgb(212 212 216);
-  border-radius: 6px;
+  border-radius: var(--ls-radius-control);
   padding: 0 0.75rem;
   font-size: 0.875rem;
-  border-color: var(--ls-dishes-line, #e8e8eb);
-  background: var(--ls-dishes-surface, #fff);
-  color: var(--ls-dishes-ink, #29292e);
+  border-color: var(--ls-dishes-line);
+  background: var(--ls-dishes-surface);
+  color: var(--ls-dishes-ink);
 }
 
 .settings-textarea {
   border: 1px solid rgb(212 212 216);
-  border-radius: 6px;
+  border-radius: var(--ls-radius-control);
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
   resize: vertical;
   min-height: 88px;
-  border-color: var(--ls-dishes-line, #e8e8eb);
-  background: var(--ls-dishes-surface, #fff);
-  color: var(--ls-dishes-ink, #29292e);
+  border-color: var(--ls-dishes-line);
+  background: var(--ls-dishes-surface);
+  color: var(--ls-dishes-ink);
 }
 
 .settings-hint {
   margin: 0;
   font-size: 0.75rem;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
 }
 
 .settings-checkbox {

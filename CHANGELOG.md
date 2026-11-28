@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Share the approved LemonSlice design data with the blog and GlyphLens; generated CSS is checked during builds.
+- Align light/dark surfaces, neutral primary actions, brand weights, 44px controls, radii and mobile spacing; retain shared-kitchen behavior and data.
+- Use build identifiers for temporary deployments, keeping the semantic version at 1.2.1 until the next grouped release.
+
 ## 1.2.1 — 2026-11-12
 
 - Return to the current host's homepage from the kitchen and point the author website to `www.lemonslice.cloud`.

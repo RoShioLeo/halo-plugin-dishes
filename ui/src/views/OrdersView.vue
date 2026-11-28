@@ -1106,10 +1106,10 @@ onBeforeUnmount(() => {
 .kitchen-control {
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid var(--ls-dishes-line, #e8e8eb);
-  border-radius: 8px;
-  background: var(--ls-dishes-surface, #fff);
-  color: var(--ls-dishes-ink, #29292e);
+  border: 1px solid var(--ls-dishes-line);
+  border-radius: var(--ls-radius-control);
+  background: var(--ls-dishes-surface);
+  color: var(--ls-dishes-ink);
   font: inherit;
   font-size: 14px;
   line-height: 1.5;
@@ -1118,7 +1118,7 @@ onBeforeUnmount(() => {
 .kitchen-control:focus-visible,
 .kitchen-text-button:focus-visible,
 .kitchen-remove:focus-visible {
-  outline: 2px solid var(--ls-dishes-gold, #946d12);
+  outline: 2px solid var(--ls-dishes-gold);
   outline-offset: 2px;
 }
 .kitchen-control:disabled {
@@ -1145,7 +1145,7 @@ onBeforeUnmount(() => {
 }
 .kitchen-region-heading {
   margin: 0;
-  color: var(--ls-dishes-ink, #29292e);
+  color: var(--ls-dishes-ink);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
@@ -1156,13 +1156,13 @@ onBeforeUnmount(() => {
 .kitchen-group-heading {
   margin: 0;
   padding-bottom: 8px;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   font-size: 12px;
   font-weight: 400;
 }
 .kitchen-person {
   padding-block: 16px;
-  border-top: 1px solid var(--ls-dishes-line, #e8e8eb);
+  border-top: 1px solid var(--ls-dishes-line);
 }
 .kitchen-person-heading {
   min-width: 0;
@@ -1171,7 +1171,7 @@ onBeforeUnmount(() => {
 .kitchen-person-heading h5 {
   min-width: 0;
   margin: 0;
-  color: var(--ls-dishes-ink, #29292e);
+  color: var(--ls-dishes-ink);
   font-size: 14px;
   font-weight: 500;
   overflow-wrap: anywhere;
@@ -1186,21 +1186,21 @@ onBeforeUnmount(() => {
   margin-left: auto;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--ls-radius-control);
   background: transparent;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   cursor: pointer;
 }
 .kitchen-delete-source:hover:not(:disabled) {
-  color: var(--ls-dishes-danger, #b91c1c);
-  background: var(--ls-dishes-soft, #f7f7f8);
+  color: var(--ls-dishes-danger);
+  background: var(--ls-dishes-soft);
 }
 .kitchen-delete-source:disabled {
   opacity: 0.4;
   cursor: default;
 }
 .kitchen-delete-source:focus-visible {
-  outline: 2px solid var(--ls-dishes-gold, #946d12);
+  outline: 2px solid var(--ls-dishes-gold);
   outline-offset: 2px;
 }
 .kitchen-avatar {
@@ -1215,9 +1215,9 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--ls-dishes-soft, #f7f7f8);
-  color: var(--ls-dishes-muted, #6b6b75);
-  font-size: 13px;
+  background: var(--ls-dishes-soft);
+  color: var(--ls-dishes-muted);
+  font-size: var(--ls-control-font-size);
   font-weight: 400;
 }
 .kitchen-request-items {
@@ -1238,13 +1238,13 @@ onBeforeUnmount(() => {
   font-size: 14px;
 }
 .kitchen-muted {
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   font-size: 12px;
 }
 .kitchen-quantity-label {
   flex-shrink: 0;
   gap: 4px;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -1256,20 +1256,20 @@ onBeforeUnmount(() => {
 }
 .kitchen-person-note {
   margin: 8px 0 0;
-  color: var(--ls-dishes-ink, #29292e);
-  font-size: 13px;
+  color: var(--ls-dishes-ink);
+  font-size: var(--ls-control-font-size);
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .kitchen-person-note > span {
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
 }
 .kitchen-menu-card {
   min-width: 0;
-  border: 1px solid var(--ls-dishes-line, #e8e8eb);
-  border-radius: 8px;
-  background: var(--ls-dishes-surface, #fff);
+  border: 1px solid var(--ls-dishes-line);
+  border-radius: var(--ls-radius-control);
+  background: var(--ls-dishes-surface);
   box-shadow: none;
 }
 .kitchen-menu-body {
@@ -1287,7 +1287,7 @@ onBeforeUnmount(() => {
 }
 .kitchen-confirmed {
   margin-left: 8px;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   font-size: 12px;
   font-weight: 400;
 }
@@ -1296,9 +1296,9 @@ onBeforeUnmount(() => {
   align-items: center;
   margin-left: 8px;
   padding: 4px 8px;
-  border-radius: 4px;
-  background: var(--ls-dishes-gold-soft, #fff8e5);
-  color: var(--ls-dishes-gold, #946d12);
+  border-radius: var(--ls-radius-control);
+  background: var(--ls-dishes-gold-soft);
+  color: var(--ls-dishes-gold);
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
@@ -1309,7 +1309,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   padding-block: 8px;
-  border-bottom: 1px solid var(--ls-dishes-line, #e8e8eb);
+  border-bottom: 1px solid var(--ls-dishes-line);
 }
 .kitchen-item-name {
   flex: 1;
@@ -1323,16 +1323,16 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   padding: 0;
   border: 0;
-  border-radius: 4px;
-  color: var(--ls-dishes-muted, #6b6b75);
+  border-radius: var(--ls-radius-control);
+  color: var(--ls-dishes-muted);
   background: transparent;
   font: inherit;
   font-size: 20px;
   cursor: pointer;
 }
 .kitchen-remove:hover:not(:disabled) {
-  color: var(--ls-dishes-danger, #b91c1c);
-  background: var(--ls-dishes-soft, #f7f7f8);
+  color: var(--ls-dishes-danger);
+  background: var(--ls-dishes-soft);
 }
 .kitchen-add-row {
   flex-wrap: wrap;
@@ -1345,8 +1345,8 @@ onBeforeUnmount(() => {
 .kitchen-note-label {
   display: block;
   margin-top: 16px;
-  color: var(--ls-dishes-ink, #29292e);
-  font-size: 13px;
+  color: var(--ls-dishes-ink);
+  font-size: var(--ls-control-font-size);
 }
 .kitchen-note {
   display: block;
@@ -1356,7 +1356,7 @@ onBeforeUnmount(() => {
 }
 .kitchen-lock-notice {
   margin: 8px 0 0;
-  color: var(--ls-dishes-muted, #6b6b75);
+  color: var(--ls-dishes-muted);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -1367,26 +1367,26 @@ onBeforeUnmount(() => {
 .kitchen-alert {
   margin: 0 0 16px;
   padding: 8px 16px;
-  border-left: 2px solid var(--ls-dishes-highlight, #e7b63e);
-  background: var(--ls-dishes-gold-soft, #fff8e5);
-  color: var(--ls-dishes-ink, #29292e);
-  font-size: 13px;
+  border-left: 2px solid var(--ls-dishes-highlight);
+  background: var(--ls-dishes-gold-soft);
+  color: var(--ls-dishes-ink);
+  font-size: var(--ls-control-font-size);
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
 .kitchen-alert--error,
 .kitchen-form-error {
-  color: var(--ls-dishes-danger, #b91c1c);
+  color: var(--ls-dishes-danger);
 }
 .kitchen-form-error {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: var(--ls-control-font-size);
   line-height: 1.6;
 }
 .kitchen-text-button {
   border: 0;
   background: transparent;
-  color: var(--ls-dishes-gold, #946d12);
+  color: var(--ls-dishes-gold);
   padding: 4px;
   text-decoration: underline;
   font: inherit;
@@ -1395,8 +1395,8 @@ onBeforeUnmount(() => {
 .kitchen-empty {
   padding: 16px 0;
   margin: 0;
-  color: var(--ls-dishes-muted, #6b6b75);
-  font-size: 13px;
+  color: var(--ls-dishes-muted);
+  font-size: var(--ls-control-font-size);
   line-height: 1.6;
 }
 .kitchen-final-row {
@@ -1405,7 +1405,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 16px;
   padding-block: 8px;
-  color: var(--ls-dishes-ink, #29292e);
+  color: var(--ls-dishes-ink);
   font-size: 14px;
 }
 .kitchen-final-row > span:first-child {
@@ -1418,10 +1418,10 @@ onBeforeUnmount(() => {
 .kitchen-final-note {
   margin: 16px 0 0;
   padding-top: 16px;
-  border-top: 1px solid var(--ls-dishes-line, #e8e8eb);
+  border-top: 1px solid var(--ls-dishes-line);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 13px;
+  font-size: var(--ls-control-font-size);
 }
 @media (max-width: 1023px) {
   .kitchen-columns {
@@ -1429,7 +1429,7 @@ onBeforeUnmount(() => {
     gap: 32px;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 760px) {
   .kitchen-date-bar {
     margin-bottom: 16px;
   }

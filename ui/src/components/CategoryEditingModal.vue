@@ -81,7 +81,7 @@ const title = computed(() => (props.mode === 'create' ? '新建分类' : '编辑
   margin-bottom: 0.375rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--ls-ink);
 }
 
 .plugin-control {
@@ -92,9 +92,9 @@ const title = computed(() => (props.mode === 'create' ? '新建分类' : '编辑
   padding: 0 0.75rem;
   font-size: 0.875rem;
   line-height: 1.25;
-  color: #111827;
-  background-color: #fff;
-  border: 1px solid #d1d5db;
+  color: var(--ls-ink);
+  background-color: var(--ls-paper);
+  border: 1px solid var(--ls-control-border);
   border-radius: 0.375rem;
   outline: none;
   transition:
@@ -103,23 +103,23 @@ const title = computed(() => (props.mode === 'create' ? '新建分类' : '编辑
 }
 
 .plugin-control:hover {
-  border-color: #9ca3af;
+  border-color: var(--ls-control-border);
 }
 
 .plugin-control:focus {
-  border-color: #3b82f6;
+  border-color: var(--ls-focus-ring);
   box-shadow: 0 0 0 3px rgb(59 130 246 / 0.15);
 }
 
 .plugin-control::placeholder {
-  color: #9ca3af;
+  color: var(--ls-control-border);
 }
 
 .plugin-error {
   margin: 0.25rem 0 0;
   font-size: 0.75rem;
   line-height: 1.35;
-  color: #dc2626;
+  color: var(--ls-error);
 }
 
 .plugin-modal-footer {

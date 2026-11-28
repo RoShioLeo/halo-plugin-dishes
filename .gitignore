@@ -78,3 +78,12 @@ application-local.properties
 /ui/build/
 /web-frontend/build/
 /workplace/
+
+# Workspace-only state and machine configuration.
+/.runtime/
+.env
+.env.*
+!.env.example
+*.credential.xml
+*.credentials.xml
+*.credentials.dpapi

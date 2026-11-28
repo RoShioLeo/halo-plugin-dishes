@@ -1,0 +1,8 @@
+/* Scoped to this plugin; Halo keeps ownership of the surrounding application. */
+.ls-dishes-console { font-family: var(--ls-font-sans); }
+@media (max-width: 760px) {
+  .ls-dishes-console button {
+    min-width: var(--ls-control-height);
+    min-height: var(--ls-control-height);
+  }
+}

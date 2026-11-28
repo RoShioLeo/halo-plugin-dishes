@@ -1,3 +1,5 @@
+import './design-tokens.css'
+import './design-system.css'
 import { definePlugin } from '@halo-dev/ui-shared'
 import { markRaw } from 'vue'
 import RiFileList3Line from '~icons/ri/file-list-3-line'

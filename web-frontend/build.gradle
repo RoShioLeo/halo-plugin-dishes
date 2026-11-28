@@ -15,6 +15,7 @@ tasks.register('pnpmBuild', PnpmTask) {
     args = ['run', 'build']
     dependsOn tasks.named('pnpmInstall')
     inputs.dir(layout.projectDirectory.dir('src'))
+    inputs.dir(rootProject.layout.projectDirectory.dir('design'))
     inputs.files(
         layout.projectDirectory.file('index.html'),
         layout.projectDirectory.file('vite.config.ts'),

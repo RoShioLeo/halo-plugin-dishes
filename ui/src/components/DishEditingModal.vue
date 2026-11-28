@@ -328,7 +328,7 @@ watch(
   margin-bottom: 0.375rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--ls-ink);
 }
 
 .plugin-label--plain {
@@ -343,9 +343,9 @@ watch(
   padding: 0 0.75rem;
   font-size: 0.875rem;
   line-height: 1.25;
-  color: #111827;
-  background-color: #fff;
-  border: 1px solid #d1d5db;
+  color: var(--ls-ink);
+  background-color: var(--ls-paper);
+  border: 1px solid var(--ls-control-border);
   border-radius: 0.375rem;
   outline: none;
   transition:
@@ -354,11 +354,11 @@ watch(
 }
 
 .plugin-control:hover {
-  border-color: #9ca3af;
+  border-color: var(--ls-control-border);
 }
 
 .plugin-control:focus {
-  border-color: #3b82f6;
+  border-color: var(--ls-focus-ring);
   box-shadow: 0 0 0 3px rgb(59 130 246 / 0.15);
 }
 
@@ -435,7 +435,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #374151;
+  color: var(--ls-ink);
   font-size: 0.875rem;
   cursor: pointer;
 }
@@ -444,7 +444,7 @@ watch(
   width: 1rem;
   height: 1rem;
   margin: 0;
-  accent-color: #2563eb;
+  accent-color: var(--ls-focus-ring);
 }
 
 .plugin-chip {
@@ -454,28 +454,28 @@ watch(
   margin: 0;
   padding: 0.375rem 0.625rem;
   font-size: 0.8125rem;
-  color: #374151;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  color: var(--ls-ink);
+  background: var(--ls-surface);
+  border: 1px solid var(--ls-faint);
   border-radius: 0.375rem;
   cursor: pointer;
   user-select: none;
 }
 
 .plugin-chip:hover {
-  background: #f3f4f6;
-  border-color: #d1d5db;
+  background: var(--ls-option-hover);
+  border-color: var(--ls-control-border);
 }
 
 .plugin-chip input {
   margin: 0;
-  accent-color: #2563eb;
+  accent-color: var(--ls-focus-ring);
 }
 
 .plugin-chip--selected {
-  border-color: #e7b63e;
-  color: #946d12;
-  background: #fff8e5;
+  border-color: var(--ls-brand-accent);
+  color: var(--ls-brand-accent);
+  background: var(--ls-selection);
 }
 
 .plugin-tag-entry,
@@ -489,8 +489,8 @@ watch(
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem 0.875rem;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--ls-surface);
+  border: 1px solid var(--ls-faint);
   border-radius: 0.5rem;
 }
 
@@ -501,21 +501,21 @@ watch(
 .plugin-switch-title {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--ls-ink);
 }
 
 .plugin-switch-desc {
   margin-top: 0.125rem;
   font-size: 0.75rem;
   line-height: 1.35;
-  color: #6b7280;
+  color: var(--ls-muted);
 }
 
 .plugin-error {
   margin: 0.25rem 0 0;
   font-size: 0.75rem;
   line-height: 1.35;
-  color: #dc2626;
+  color: var(--ls-error);
 }
 
 .plugin-modal-footer {
