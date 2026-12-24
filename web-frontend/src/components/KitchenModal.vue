@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import KitchenIcon from '@/components/KitchenIcon.vue'
 import { nextTick, onUnmounted, ref, watch } from 'vue'
-const props = defineProps<{ modelValue: boolean; title: string; busy?: boolean }>()
+const props = defineProps<{ modelValue: boolean; title: string; busy?: boolean; recipe?: boolean }>()
 const emit = defineEmits<{ cancel: [] }>()
 const panel = ref<HTMLElement | null>(null)
 let returnFocus: HTMLElement | null = null
@@ -28,7 +28,7 @@ watch(() => props.modelValue, async (open) => {
 function keydown(event: KeyboardEvent) {
   if (event.key === 'Escape') { event.preventDefault(); if (!props.busy) emit('cancel'); return }
   if (event.key !== 'Tab' || !panel.value) return
-  const controls = [...panel.value.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')].filter((item) => item.getClientRects().length)
+  const controls = [...panel.value.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), a[href], summary, [tabindex]:not([tabindex="-1"])')].filter((item) => item.getClientRects().length)
   const first = controls[0], last = controls[controls.length - 1]
   if (!first || !last) { event.preventDefault(); panel.value.focus(); return }
   if (event.shiftKey && (document.activeElement === first || !panel.value.contains(document.activeElement))) { event.preventDefault(); last.focus() }
@@ -40,11 +40,20 @@ onUnmounted(restore)
   <Teleport to="body">
     <div v-if="modelValue" class="k-modal-root">
       <button class="k-modal-backdrop" type="button" tabindex="-1" aria-label="关闭弹窗" :disabled="busy" @click="emit('cancel')" />
-      <section ref="panel" class="k-modal-panel" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1" @keydown="keydown">
-        <header><h3>{{ title }}</h3><button type="button" class="k-icon-button" :disabled="busy" aria-label="关闭" @click="emit('cancel')"><KitchenIcon name="close-line" /></button></header>
+      <section ref="panel" class="k-modal-panel" :class="{ 'k-recipe-panel': recipe }" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1" @keydown="keydown">
+        <header><h3>{{ title }}</h3><button type="button" class="k-icon-button" :data-autofocus="recipe ? '' : undefined" :disabled="busy" aria-label="关闭" @click="emit('cancel')"><KitchenIcon name="close-line" /></button></header>
         <div class="k-modal-body"><slot /></div>
-        <footer><slot name="actions" /></footer>
+        <footer v-if="$slots.actions"><slot name="actions" /></footer>
       </section>
     </div>
   </Teleport>
 </template>
+
+<style>
+.k-modal-panel.k-recipe-panel { display: flex; flex-direction: column; width: min(100%, 620px); overflow: hidden; padding: 0; }
+.k-recipe-panel > header { padding: 12px 24px; border-bottom: 1px solid var(--ls-line); }
+.k-recipe-panel > .k-modal-body { overflow-y: auto; overscroll-behavior: contain; padding: 16px 24px 28px; }
+@media (max-width: 640px) {
+  .k-recipe-panel > header, .k-recipe-panel > .k-modal-body { padding-inline: 16px; }
+}
+</style>

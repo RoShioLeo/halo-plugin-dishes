@@ -27,6 +27,9 @@ describe('public kitchen rendering', () => {
   it('reads the current dish DTO and requires boolean availability and stock fields', () => {
     const dish = { id: 1, categoryId: 2, categoryName: '家常', name: '番茄汤', imageUrl: '/tomato.png', description: '清淡', recommendationLevel: 4, isAvailable: true, soldOut: false, tags: ['午餐'] }
     expect(normalizeDish(dish)).toEqual(dish)
+    const imported = { ...dish, hasRecipe: true, additionalCategories: [{ id: 3, name: '汤羹' }] }
+    expect(normalizeDish(imported)).toEqual(imported)
+    expect(normalizeDish({ ...dish, hasRecipe: 'true' }).hasRecipe).toBeFalsy()
     expect(normalizeDish({ ...dish, isAvailable: 1, soldOut: '1' })).toMatchObject({ isAvailable: false, soldOut: false })
     expect(normalizeDish(null)).toMatchObject({ categoryId: 0, name: '', isAvailable: false, soldOut: false, tags: [] })
   })

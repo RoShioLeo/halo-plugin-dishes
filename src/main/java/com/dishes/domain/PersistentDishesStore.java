@@ -68,13 +68,21 @@ public class PersistentDishesStore implements DishesStore {
     @Override
     public boolean deleteCategory(long id) {
         extensionSchemeRegistry.ensureRegistered();
-        if (listDishes(null).stream().anyMatch(d -> d.categoryId() == id)) return false;
+        if (listDishes(null).stream().anyMatch(d -> d.categoryId() == id
+            || d.additionalCategories().stream().anyMatch(c -> c.id() == id))) return false;
         var c = finder.getCategoryExt(id);
         return c != null && withIndexRepair(() -> client.delete(c).block()) != null;
     }
 
     @Override
     public List<Dish> listDishes(Long categoryId) { return finder.listDishes(categoryId); }
+
+    @Override
+    public String recipeJson(long dishId) {
+        var dish = finder.getDishExt(dishId);
+        if (dish == null || Boolean.FALSE.equals(dish.getSpec().getIsAvailable())) return null;
+        return dish.getSpec().getRecipeJson();
+    }
 
     @Override
     public Dish createDish(long categoryId, String name, String imageUrl, int recommendationLevel, String description, boolean isAvailable, int sortOrder, List<String> tags, boolean soldOut) {

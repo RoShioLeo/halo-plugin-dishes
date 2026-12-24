@@ -23,6 +23,8 @@ export interface Dish {
   id: number
   categoryId: number
   categoryName: string
+  additionalCategories?: { id: number; name: string }[]
+  hasRecipe?: boolean
   name: string
   imageUrl: string
   recommendationLevel: number
@@ -152,6 +154,10 @@ export function normalizeDish(raw: unknown): Dish {
   return {
     id: Number(d.id), categoryId: Number(d.categoryId ?? 0),
     categoryName: String(d.categoryName ?? ''), name: String(d.name ?? ''),
+    ...(d.hasRecipe === true ? { hasRecipe: true } : {}),
+    ...(Array.isArray(d.additionalCategories) ? {
+      additionalCategories: d.additionalCategories.filter(c => c && Number.isSafeInteger(c.id) && typeof c.name === 'string'),
+    } : {}),
     imageUrl: String(d.imageUrl ?? ''), description: String(d.description ?? ''),
     recommendationLevel: Number(d.recommendationLevel ?? 3),
     isAvailable: d.isAvailable === true,

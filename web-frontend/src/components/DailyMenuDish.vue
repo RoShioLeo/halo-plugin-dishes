@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import KitchenIcon from './KitchenIcon.vue'
+import RecipeLink from '@/recipes/RecipeLink.vue'
 import { computed, ref, watch } from 'vue'
 import type { Dish, MenuItem } from '@/api/kitchen'
 import { quantityLabel } from '@/api/kitchen'
@@ -30,10 +31,10 @@ watch(imageUrl, () => { imageFailed.value = false })
   <li class="daily-menu-dish">
     <div class="daily-menu-dish__media">
       <img v-if="imageUrl && !imageFailed" :src="imageUrl" alt="" loading="lazy" width="80" height="80" @error="imageFailed = true" />
-      <KitchenIcon v-else name="restaurant" :size="24" />
+      <KitchenIcon v-else-if="!catalogueDish?.hasRecipe" name="restaurant" :size="24" />
     </div>
     <div class="daily-menu-dish__body">
-      <h4>{{ name }}</h4>
+      <h4><RecipeLink :name="name" :dish="catalogueDish" /></h4>
       <span v-if="recommendation" class="daily-menu-dish__stars" :aria-label="`推荐等级 ${recommendation} 星`">{{ stars(recommendation) }}</span>
       <p v-if="description" class="daily-menu-dish__description">{{ description }}</p>
       <p v-if="note" class="daily-menu-dish__note">{{ note }}</p>

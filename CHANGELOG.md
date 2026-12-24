@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
+
+- Open site-owned recipes from the daily menu and order catalogue. Installation and upgrade never seed dishes.
+- Share a dish and its cart quantity across multiple categories. Load instructions on demand using the kitchen access policy.
 
 - Share the approved LemonSlice design data with the blog and GlyphLens; generated CSS is checked during builds.
 - Align light/dark surfaces, neutral primary actions, brand weights, 44px controls, radii and mobile spacing; retain shared-kitchen behavior and data.
-- Use build identifiers for temporary deployments, keeping the semantic version at 1.2.1 until the next grouped release.
 
 ## 1.2.1 — 2026-11-12
 

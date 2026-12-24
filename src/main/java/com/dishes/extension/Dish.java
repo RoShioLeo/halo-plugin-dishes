@@ -52,6 +52,12 @@ public class Dish extends AbstractExtension {
 
         @Schema(description = "LemonSlice free-form tags (up to 16)")
         private List<String> tags;
+
+        @Schema(description = "Additional menu categories")
+        private List<Long> additionalCategoryIds;
+
+        @Schema(description = "Optional structured recipe loaded separately", maxLength = 65536)
+        private String recipeJson;
     }
 }
 

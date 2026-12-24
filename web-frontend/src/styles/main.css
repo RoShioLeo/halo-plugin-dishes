@@ -390,6 +390,7 @@ button:not(:disabled) { cursor: pointer; }
 [aria-checked='true'] > .ls-appearance-check { visibility: visible; }
 .ls-site-tools .ls-mobile-menu { display: none; }
 .k-category-dishes .k-catalogue-list > li:last-child .k-catalogue-dish { border-bottom: 0; }
+.k-photo-space { visibility: hidden; }
 @media (max-width: 760px) {
   .ls-site-nav { min-height: 66px; gap: 16px; padding-right: var(--k-shell-gutter); padding-left: var(--k-shell-gutter); }
   .ls-site-links { position: absolute; inset: 100% 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 16px 0; border-bottom: 1px solid var(--ls-nav-line); background: var(--ls-nav-paper); color: var(--ls-nav-ink); }

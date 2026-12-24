@@ -4,6 +4,7 @@ import { RouterView } from 'vue-router'
 import { apiGet, apiPost, getApiErrorMessage, setAccessToken } from '@/api/http'
 
 import MobileShellLayout from './layouts/MobileShellLayout.vue'
+import RecipeDialog from './recipes/RecipeDialog.vue'
 
 type AccessStatus = {
   access_mode: 'none' | 'password'
@@ -82,6 +83,7 @@ onMounted(() => {
 
 <template>
   <MobileShellLayout>
+    <RecipeDialog v-if="accessGranted" />
     <RouterView v-if="accessGranted" v-slot="{ Component, route }">
       <!--
         宿主占满 main 剩余高度；各路由层 absolute 叠在同一块区域里只做 opacity，

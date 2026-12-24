@@ -11,6 +11,8 @@ import KitchenBrand from '@/components/KitchenBrand.vue'
 import KitchenFooter from '@/components/KitchenFooter.vue'
 import SharedParticipant from '@/components/SharedParticipant.vue'
 import KitchenModal from '@/components/KitchenModal.vue'
+import RecipeLink from '@/recipes/RecipeLink.vue'
+import { dishCategories, matchesDish } from '@/recipes/cookbook'
 import KitchenSupplementEditor from '@/components/KitchenSupplementEditor.vue'
 import { createAutosave, createWriteSerial } from '@/utils/autosave'
 import { ContextDraftStore, createRequestTracker, draftContent, draftKey, mealTagNames, isCurrentBatch, canEditSubmitted, updateSavedQuantity, freezeSubmissionPayload, catalogueIncludesDish, canIncreaseCatalogueDish, stockOrdered, isPublicQuantity } from '@/utils/kitchenDraft'
@@ -111,18 +113,21 @@ const visibleDishes = computed(() => catalogueDishes.value.filter((dish) => {
   // A refresh must not hide an already selected dish that can now only be reduced.
   if (!canIncreaseDish(dish) && draft.items.some((item) => item.dishId === dish.id)) return true
   const term = search.value.trim().toLocaleLowerCase()
-  return (!term || `${dish.name} ${dish.description} ${dish.tags.join(' ')}`.toLocaleLowerCase().includes(term))
+  return (!term || matchesDish([dish.name, ...dishCategories(dish).map(c => c.name), dish.description, ...dish.tags].join(' '), term))
     && selectedTags.value.every((tag) => dish.tags.includes(tag))
 }))
+const categoryOrder = ref(new Map<string, number>())
 const catalogueGroups = computed(() => {
   const groups = new Map<string, { key: string; name: string; dishes: Dish[] }>()
   for (const dish of visibleDishes.value) {
-    const name = dish.categoryName || '其他菜品'
-    const key = `${dish.categoryId}:${name}`
-    if (!groups.has(key)) groups.set(key, { key, name, dishes: [] })
-    groups.get(key)!.dishes.push(dish)
+    for (const { id, name } of dishCategories(dish)) {
+      const key = String(id)
+      if (!groups.has(key)) groups.set(key, { key, name, dishes: [] })
+      groups.get(key)!.dishes.push(dish)
+    }
   }
-  return [...groups.values()]
+  const position = (key: string) => categoryOrder.value.get(key) ?? Number.MAX_SAFE_INTEGER
+  return [...groups.values()].sort((a, b) => position(a.key) - position(b.key))
 })
 const categoryDishes = computed(() => activeCategory.value ? catalogueGroups.value.find((group) => group.key === activeCategory.value)?.dishes ?? [] : visibleDishes.value)
 const categoryTitle = computed(() => catalogueGroups.value.find((group) => group.key === activeCategory.value)?.name || '全部菜品')
@@ -265,7 +270,8 @@ function batchTime(value: string): string {
   const instant = new Date(value)
   return Number.isNaN(instant.getTime()) ? '' : new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(instant)
 }
-function applyCatalogue(catalogue: { items: unknown[]; tags: string[] }) {
+function applyCatalogue(catalogue: { items: unknown[]; tags: string[]; categories?: { id: number }[] }) {
+  categoryOrder.value = new Map((catalogue.categories ?? []).map((c, i) => [String(c.id), i]))
   dishes.value = catalogue.items.map(normalizeDish)
   tags.value = [...new Set([...(catalogue.tags ?? []), ...dishes.value.flatMap((dish) => dish.tags)])]
 }
@@ -661,8 +667,9 @@ onUnmounted(() => { persistDraft(); autosave.dispose(); identityResolve?.(false)
               <li v-for="dish in categoryDishes" :key="dish.id">
                 <div class="k-catalogue-dish" :class="selected(dish.id) ? 'is-selected' : ''">
                   <img v-if="dish.imageUrl" :src="resolveMediaUrl(dish.imageUrl)" :alt="dish.name" loading="lazy" width="80" height="80" />
+                  <span v-else-if="dish.hasRecipe" class="k-dish-placeholder k-photo-space" aria-hidden="true"></span>
                   <span v-else class="k-dish-placeholder" aria-hidden="true">食</span>
-                  <div class="k-grow"><span class="k-dish-name" :title="dish.name">{{ dish.name }}</span><span v-if="dish.recommendationLevel > 0" class="k-stars" :aria-label="`推荐等级 ${dish.recommendationLevel} 星`">{{ stars(dish.recommendationLevel) }}</span><span v-if="!dish.soldOut && !canIncreaseDish(dish)" class="k-dish-unavailable">{{ dish.isAvailable ? '当前餐次不可新增，仅可减量或移除' : '已下架，仅可减量或移除' }}</span><span v-if="dish.description" class="k-dish-description" :title="dish.description">{{ dish.description }}</span><span v-if="dish.tags.some((tag) => !mealTagNames.includes(tag))" class="k-dish-tags" :title="dish.tags.filter((tag) => !mealTagNames.includes(tag)).join(' · ')">{{ dish.tags.filter((tag) => !mealTagNames.includes(tag)).join(' · ') }}</span></div>
+                  <div class="k-grow"><span class="k-dish-name" :title="dish.name"><RecipeLink :name="dish.name" :dish="dish" /></span><span v-if="dish.recommendationLevel > 0" class="k-stars" :aria-label="`推荐等级 ${dish.recommendationLevel} 星`">{{ stars(dish.recommendationLevel) }}</span><span v-if="!dish.soldOut && !canIncreaseDish(dish)" class="k-dish-unavailable">{{ dish.isAvailable ? '当前餐次不可新增，仅可减量或移除' : '已下架，仅可减量或移除' }}</span><span v-if="dish.description" class="k-dish-description" :title="dish.description">{{ dish.description }}</span><span v-if="dish.tags.some((tag) => !mealTagNames.includes(tag))" class="k-dish-tags" :title="dish.tags.filter((tag) => !mealTagNames.includes(tag)).join(' · ')">{{ dish.tags.filter((tag) => !mealTagNames.includes(tag)).join(' · ') }}</span></div>
                   <div class="k-catalogue-stepper" role="group" :aria-label="`${dish.name} 份数`">
                     <button v-if="selected(dish.id)" type="button" :disabled="!canEditDraft || busyInteraction" :aria-label="`减少 ${dish.name} 份数，减到 0 移除`" @click="adjustDish(dish, -1)"><KitchenIcon name="subtract-line" /></button>
                     <input v-if="selected(dish.id)" type="number" min="0" :max="canIncreaseDish(dish) ? 99 : selected(dish.id)?.quantity ?? 0" step="1" :value="quantityLabel(selected(dish.id)?.quantity ?? 0)" :disabled="!canEditDraft || busyInteraction" :aria-label="`${dish.name} 份数，0 表示移除`" @change="inputDishQuantity(dish, $event)" />

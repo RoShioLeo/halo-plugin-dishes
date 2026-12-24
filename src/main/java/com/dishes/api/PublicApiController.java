@@ -35,6 +35,16 @@ public class PublicApiController extends ApiExceptionHandler {
         return Envelope.ok(publicFacadeService.dishes(categoryId, token));
     }
 
+    @GetMapping("/recipe")
+    public Envelope<String> recipe(
+        @RequestParam(name = "dishId") long dishId,
+        @RequestHeader(name = "X-Dishes-Access-Token", required = false) String token,
+        ServerHttpRequest request
+    ) {
+        publicDomainWhitelistService.ensureAllowed(request);
+        return Envelope.ok(publicFacadeService.recipe(dishId, token));
+    }
+
     @GetMapping("/access/status")
     public Envelope<Map<String, Object>> getAccessStatus(
         @RequestHeader(name = "X-Dishes-Access-Token", required = false) String token,

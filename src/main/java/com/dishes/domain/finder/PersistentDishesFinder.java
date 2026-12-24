@@ -67,12 +67,18 @@ public class PersistentDishesFinder {
     public List<DishesStore.Dish> listDishes(Long categoryId) {
         extensionSchemeRegistry.ensureRegistered();
         var list = listAll(Dish.class);
-        var catNames = categoryNameMap();
+        var categories = listCategories();
+        var catNames = new HashMap<Long, String>();
+        for (var category : categories) catNames.put(category.id(), category.name());
         var out = new ArrayList<DishesStore.Dish>();
         for (var d : list) {
             var spec = d.getSpec();
             var cid = spec.getCategoryId();
-            if (categoryId != null && !Objects.equals(categoryId, cid)) continue;
+            var extraIds = spec.getAdditionalCategoryIds();
+            List<DishesStore.Category> extra = extraIds == null ? List.of() : categories.stream()
+                .filter(c -> !Objects.equals(c.id(), cid) && extraIds.contains(c.id())).toList();
+            if (categoryId != null && !Objects.equals(categoryId, cid)
+                && extra.stream().noneMatch(c -> Objects.equals(categoryId, c.id()))) continue;
             out.add(new DishesStore.Dish(
                 Long.parseLong(d.getMetadata().getName()),
                 cid,
@@ -84,7 +90,10 @@ public class PersistentDishesFinder {
                 spec.getIsAvailable() == null || spec.getIsAvailable(),
                 spec.getSortOrder() == null ? 0 : spec.getSortOrder(),
                 DishTags.normalize(spec.getTags()),
-                Boolean.TRUE.equals(spec.getSoldOut())
+                Boolean.TRUE.equals(spec.getSoldOut()),
+                spec.getRecipeJson() != null && !spec.getRecipeJson().isBlank()
+                    && !Boolean.FALSE.equals(spec.getIsAvailable()),
+                extra
             ));
         }
         out.sort(Comparator.comparingInt(DishesStore.Dish::sortOrder).thenComparingLong(DishesStore.Dish::id));
