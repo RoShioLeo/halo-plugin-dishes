@@ -18,14 +18,7 @@ The full license texts are distributed in `third-party-licenses/` in this source
 
 The installed Vue runtime packages listed above carry identical complete license texts. One unchanged copy is supplied for all of them. The vue-draggable-plus distribution embeds SortableJS 1.15.2; it imports Vue from the host in the Console build. No separate VueUse runtime package is included by this plugin's Console bundle.
 
-The Remix Icon paths used here are `file-list-3-line`, `restaurant-2-line`,
-`settings-3-line`, `refresh-line`, `share-line`, `close-line`, `search-line`,
-`edit-line`, `add-line`, `subtract-line`, `arrow-left-s-line`,
-`arrow-right-s-line`, `group-line`, `send-plane-line`, `menu-line`,
-`check-line`, and `delete-bin-line`. The build and local
-Vue icon component wrap the original static path data without changing it. The
-pinned icon set declares Apache-2.0 in its installed `info.json` and `package.json`;
-the full text is copied from the matching upstream v4.8.0 `License` file.
+The public kitchen uses Lucide. The Remix Icon license remains bundled for existing Console resources and earlier versions.
 
 ## Host-provided dependencies
 
@@ -42,3 +35,7 @@ The Vue, Vue Router, Tailwind CSS, and vue-draggable-plus texts were copied with
 - Vue Devtools API: <https://raw.githubusercontent.com/vuejs/vue-devtools/v6.6.4/LICENSE>.
 
 Inventory prepared on 2026-11-05 for the LemonSlice fork.
+
+## Lucide
+
+通用操作图标取自 [Lucide](https://lucide.dev/) 1.96.0，调整了尺寸和线宽。完整许可和署名见 [third-party-licenses/lucide-LICENSE.txt](third-party-licenses/lucide-LICENSE.txt)。

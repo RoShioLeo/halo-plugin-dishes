@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import KitchenIcon from './KitchenIcon.vue'
 import { computed, ref, watch } from 'vue'
 import type { Dish, MenuItem } from '@/api/kitchen'
 import { quantityLabel } from '@/api/kitchen'
@@ -29,10 +30,7 @@ watch(imageUrl, () => { imageFailed.value = false })
   <li class="daily-menu-dish">
     <div class="daily-menu-dish__media">
       <img v-if="imageUrl && !imageFailed" :src="imageUrl" alt="" loading="lazy" width="80" height="80" @error="imageFailed = true" />
-      <svg v-else viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
-        <!-- Official Remix Icon v4.8.0 restaurant-2-line, unchanged; Apache-2.0. -->
-        <path d="m14.268 12.147l-.853.853l7.07 7.071l-1.413 1.414L12 14.415l-7.072 7.07l-1.414-1.414l9.339-9.339c-.588-1.457.02-3.555 1.621-5.156c1.953-1.953 4.644-2.428 6.01-1.061c1.368 1.367.893 4.058-1.06 6.01c-1.602 1.602-3.7 2.21-5.157 1.622M4.222 3.807l6.718 6.718l-2.829 2.829l-3.889-3.89a4 4 0 0 1 0-5.656m13.789 5.304c1.257-1.257 1.516-2.726 1.06-3.182s-1.924-.196-3.181 1.06c-1.258 1.258-1.517 2.727-1.061 3.183s1.925.196 3.182-1.06" />
-      </svg>
+      <KitchenIcon v-else name="restaurant" :size="24" />
     </div>
     <div class="daily-menu-dish__body">
       <h4>{{ name }}</h4>

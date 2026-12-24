@@ -118,7 +118,7 @@ onUnmounted(() => { alive = false; ++sequence; window.removeEventListener('focus
 <style scoped>
 .daily-menu-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 136px 40px;
+  grid-template-columns: minmax(0, 1fr) 136px var(--ls-control-height);
   align-items: center;
   gap: 16px;
   padding: 16px 0;
@@ -140,7 +140,7 @@ onUnmounted(() => { alive = false; ++sequence; window.removeEventListener('focus
 .daily-menu-date {
   width: 136px;
   min-width: 0;
-  height: 40px;
+  height: var(--ls-control-height);
   padding: 8px;
   border: 1px solid var(--ls-line);
   border-radius: 8px;
@@ -150,8 +150,8 @@ onUnmounted(() => { alive = false; ++sequence; window.removeEventListener('focus
   line-height: 1.5;
 }
 .daily-menu-refresh {
-  width: 40px;
-  height: 40px;
+  width: var(--ls-control-height);
+  height: var(--ls-control-height);
   background: transparent;
 }
 .daily-menu-refresh:hover:not(:disabled) {
@@ -179,7 +179,7 @@ onUnmounted(() => { alive = false; ++sequence; window.removeEventListener('focus
 }
 @media (max-width: 359px) {
   .daily-menu-heading {
-    grid-template-columns: minmax(0, 1fr) 40px;
+    grid-template-columns: minmax(0, 1fr) var(--ls-control-height);
   }
   .daily-menu-heading__title {
     grid-column: 1 / -1;
