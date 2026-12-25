@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Manage additional categories in the dish editor. Include every membership in category filters and counts without duplicating dishes.
+
 ## 1.3.0
 
 - Open site-owned recipes from the daily menu and order catalogue. Installation and upgrade never seed dishes.

@@ -50,7 +50,8 @@ public class AdminFacadeService {
         boolean isAvailable,
         int sortOrder,
         List<String> tags,
-        boolean soldOut
+        boolean soldOut,
+        List<Long> additionalCategoryIds
     ) {
         return adminMenuService.createDish(
             categoryId,
@@ -61,7 +62,8 @@ public class AdminFacadeService {
             isAvailable,
             sortOrder,
             tags,
-            soldOut
+            soldOut,
+            additionalCategoryIds
         );
     }
 
@@ -75,7 +77,8 @@ public class AdminFacadeService {
         boolean isAvailable,
         int sortOrder,
         List<String> tags,
-        boolean soldOut
+        boolean soldOut,
+        List<Long> additionalCategoryIds
     ) {
         return adminMenuService.updateDish(
             id,
@@ -87,7 +90,8 @@ public class AdminFacadeService {
             isAvailable,
             sortOrder,
             tags,
-            soldOut
+            soldOut,
+            additionalCategoryIds
         );
     }
 

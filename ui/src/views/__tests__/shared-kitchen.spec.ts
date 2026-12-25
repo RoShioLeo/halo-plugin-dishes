@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import OrdersView from '../OrdersView.vue'
 import DishesView from '../DishesView.vue'
 import DishEditingModal from '@/components/DishEditingModal.vue'
+import CategoryList from '@/components/CategoryList.vue'
 import { Dialog } from '@halo-dev/components'
 
 const mocks = vi.hoisted(() => ({
@@ -836,6 +837,7 @@ describe('dish tags', () => {
   it('keeps one dish with multiple meal/custom tags and retains its recommendation level', async () => {
     const form = {
       categoryId: 1,
+      additionalCategoryIds: [] as number[],
       name: '番茄汤',
       imageUrl: '',
       recommendationLevel: 4,
@@ -929,6 +931,52 @@ describe('sold-out dishes', () => {
     })
     await flushPromises()
   }
+
+  it('counts and edits one shared dish in both categories and resets on create', async () => {
+    const categories = [
+      { id: 1, name: '蛋类', slug: 'eggs', sortOrder: 0 },
+      { id: 2, name: '汤羹', slug: 'soups', sortOrder: 1 },
+    ]
+    const dishes = [
+      { id: 9, name: '蛋花汤', categoryId: 2, categoryName: '汤羹', additionalCategories: [categories[0]], isAvailable: true, tags: [] },
+      { id: 10, name: '鱼汤', categoryId: 2, categoryName: '汤羹', isAvailable: true, tags: [] },
+    ]
+    mocks.get.mockImplementation(async (path: string) => ({
+      items: path === '/categories' ? categories : dishes,
+    }))
+    wrapper = mount(DishesView, {
+      global: {
+        stubs: { CategoryList: true, CategoryEditingModal: true, AttachmentSelectorModal: true },
+      },
+    })
+    await flushPromises()
+    const rail = wrapper.getComponent(CategoryList)
+    expect(rail.props('totalDishes')).toBe(2)
+    expect(rail.props('dishCount')(1)).toBe(1)
+    expect(rail.props('dishCount')(2)).toBe(2)
+    rail.vm.$emit('select', 1)
+    await flushPromises()
+    expect(wrapper.findAll('tbody tr')).toHaveLength(1)
+    expect(wrapper.get('tbody').text()).toContain('蛋花汤')
+    await button(wrapper.get('table'), '编辑').trigger('click')
+    const modal = wrapper.getComponent(DishEditingModal)
+    expect(modal.props('form').additionalCategoryIds).toEqual([1])
+    await modal.get('.plugin-category-options input').setValue(false)
+    await button(modal, '保存').trigger('click')
+    await flushPromises()
+    expect(mocks.put).toHaveBeenCalledWith('/dishes/9', expect.objectContaining({
+      categoryId: 2, additionalCategoryIds: [],
+    }))
+    await button(wrapper, '新增菜品').trigger('click')
+    expect(modal.props('form').additionalCategoryIds).toEqual([])
+    await modal.get('#dish-name').setValue('新菜')
+    await modal.get('.plugin-category-options input').setValue(true)
+    await button(modal, '保存').trigger('click')
+    await flushPromises()
+    expect(mocks.post).toHaveBeenCalledWith('/dishes', expect.objectContaining({
+      categoryId: 1, additionalCategoryIds: [2],
+    }))
+  })
 
   it('uses a positive in-stock switch and saves its inverted sold-out flag', async () => {
     await openDishes()

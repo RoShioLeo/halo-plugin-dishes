@@ -16,23 +16,28 @@ class DishStockRequestTest {
 
     @Test
     void createMapsExplicitStockAndTags() {
-        when(facade.createDish(anyLong(), any(), any(), anyInt(), any(), anyBoolean(), anyInt(), any(), anyBoolean()))
+        when(facade.createDish(anyLong(), any(), any(), anyInt(), any(), anyBoolean(), anyInt(), any(), anyBoolean(), any()))
             .thenReturn(Map.of("id", 7));
         var body = dishBody(); body.put("soldOut", true);
+        body.put("additionalCategoryIds", List.of(2, 3));
         client.post().uri("/apis/plugins/dishes/admin/dishes").bodyValue(body).exchange().expectStatus().isOk();
         body.put("soldOut", false);
+        body.remove("additionalCategoryIds");
         client.post().uri("/apis/plugins/dishes/admin/dishes").bodyValue(body).exchange().expectStatus().isOk();
-        verify(facade).createDish(eq(1L), eq("测试菜"), eq(""), eq(5), eq(""), eq(true), eq(0), eq(List.of("午餐")), eq(true));
-        verify(facade).createDish(eq(1L), eq("测试菜"), eq(""), eq(5), eq(""), eq(true), eq(0), eq(List.of("午餐")), eq(false));
+        verify(facade).createDish(1L, "测试菜", "", 5, "", true, 0, List.of("午餐"), true, List.of(2L, 3L));
+        verify(facade).createDish(1L, "测试菜", "", 5, "", true, 0, List.of("午餐"), false, null);
     }
 
     @Test
     void updatePassesCompleteIndependentAvailabilityAndStockFields() {
-        when(facade.updateDish(anyLong(), anyLong(), any(), any(), anyInt(), any(), anyBoolean(), anyInt(), any(), anyBoolean()))
+        when(facade.updateDish(anyLong(), anyLong(), any(), any(), anyInt(), any(), anyBoolean(), anyInt(), any(), anyBoolean(), any()))
             .thenReturn(Map.of("updated", true));
         var body = dishBody(); body.put("isAvailable", false); body.put("soldOut", true);
         client.put().uri("/apis/plugins/dishes/admin/dishes/7").bodyValue(body).exchange().expectStatus().isOk();
-        verify(facade).updateDish(eq(7L), eq(1L), eq("测试菜"), eq(""), eq(5), eq(""), eq(false), eq(0), eq(List.of("午餐")), eq(true));
+        verify(facade).updateDish(7L, 1L, "测试菜", "", 5, "", false, 0, List.of("午餐"), true, null);
+        body.put("additionalCategoryIds", List.of());
+        client.put().uri("/apis/plugins/dishes/admin/dishes/7").bodyValue(body).exchange().expectStatus().isOk();
+        verify(facade).updateDish(7L, 1L, "测试菜", "", 5, "", false, 0, List.of("午餐"), true, List.of());
     }
 
     private Map<String, Object> dishBody() {

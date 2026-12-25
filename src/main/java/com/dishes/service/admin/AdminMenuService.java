@@ -58,9 +58,11 @@ public class AdminMenuService {
         boolean isAvailable,
         int sortOrder,
         List<String> tags,
-        boolean soldOut
+        boolean soldOut,
+        List<Long> additionalCategoryIds
     ) {
-        var d = store.createDish(categoryId, name, imageUrl, recommendationLevel, description, isAvailable, sortOrder, tags, soldOut);
+        var d = store.createDish(categoryId, name, imageUrl, recommendationLevel, description,
+            isAvailable, sortOrder, tags, soldOut, additionalCategoryIds);
         return ApiPayloads.idCreated(d.id());
     }
 
@@ -74,9 +76,11 @@ public class AdminMenuService {
         boolean isAvailable,
         int sortOrder,
         List<String> tags,
-        boolean soldOut
+        boolean soldOut,
+        List<Long> additionalCategoryIds
     ) {
-        var d = store.updateDish(id, categoryId, name, imageUrl, recommendationLevel, description, isAvailable, sortOrder, tags, soldOut);
+        var d = store.updateDish(id, categoryId, name, imageUrl, recommendationLevel, description,
+            isAvailable, sortOrder, tags, soldOut, additionalCategoryIds);
         if (d == null) throw new BusinessException(BusinessErrorCode.NOT_FOUND, "notfound");
         return ApiPayloads.updated(id);
     }

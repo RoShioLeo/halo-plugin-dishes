@@ -5,7 +5,7 @@
 </div>
 
 由 **RoShioLeo** 为 LemonSlice Cloud 维护的共享点餐与后厨菜单插件。
-当前源码版本为 **1.3.0**，插件 ID 为 **`lemonslice-kitchen`**。
+当前源码版本为 **1.3.1**，插件 ID 为 **`lemonslice-kitchen`**。
 
 菜谱与图片由站点自行导入。插件不预置菜品，安装或升级不会自动填充菜单。点餐页和当日菜单可点击带书本图标的菜名查看做法。同一道菜可出现在多个分类中，共用份数。参见[菜谱导入格式](docs/recipes.md)。
 项目采用 **GPL-3.0**；上游来源、版权与改造说明见文末及 [NOTICE.md](./NOTICE.md)。
@@ -74,7 +74,7 @@ corepack prepare pnpm@10.12.4 --activate
 ```
 
 Windows 使用 `gradlew.bat --no-daemon clean build`。
-产物：`build/libs/lemonslice-kitchen-1.3.0.jar`。
+产物：`build/libs/lemonslice-kitchen-1.3.1.jar`。
 
 Gradle 构建同时执行 Java 测试、Console 的 Vitest 交互测试、公开前台的 Node 测试，
 以及两个前端的 TypeScript 检查和 Vite 打包。

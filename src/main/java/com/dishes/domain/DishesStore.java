@@ -24,9 +24,9 @@ public interface DishesStore {
     default String recipeJson(long dishId) { return null; }
     Dish createDish(long categoryId, String name, String imageUrl, int recommendationLevel,
                     String description, boolean isAvailable, int sortOrder, List<String> tags,
-                    boolean soldOut);
+                    boolean soldOut, List<Long> additionalCategoryIds);
     Dish updateDish(long id, long categoryId, String name, String imageUrl, int recommendationLevel,
                     String description, boolean isAvailable, int sortOrder, List<String> tags,
-                    boolean soldOut);
+                    boolean soldOut, List<Long> additionalCategoryIds);
     boolean deleteDish(long id);
 }

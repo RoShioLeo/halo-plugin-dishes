@@ -27,6 +27,7 @@ afterEach(() => wrapper?.unmount())
 function openModal(tags: string[] = []) {
   const form = reactive({
     categoryId: 1,
+    additionalCategoryIds: [] as number[],
     name: '番茄汤',
     imageUrl: '',
     recommendationLevel: 4,
@@ -44,13 +45,29 @@ function openModal(tags: string[] = []) {
       form,
       errors: {},
       availableTags: ['早餐', '午餐', '晚餐', '清淡', '素食'],
-      categoryOptions: [{ value: 1, label: '汤羹' }],
+      categoryOptions: [{ value: 1, label: '汤羹' }, { value: 2, label: '蛋类' }, { value: 3, label: '时蔬' }],
     },
   })
   return { form, modal: wrapper }
 }
 
 describe('separate meal periods and custom dish tags', () => {
+  it('can toggle multiple additional categories and promote one without losing the old primary', async () => {
+    const { form, modal } = openModal()
+    const choice = (id: number) => `.plugin-category-options input[value="${id}"]`
+    expect(modal.find(choice(1)).exists()).toBe(false)
+    await modal.get(choice(2)).setValue(true)
+    await modal.get(choice(3)).setValue(true)
+    expect(form.additionalCategoryIds).toEqual([2, 3])
+    await modal.get('#dish-category').setValue('2')
+    expect(form.categoryId).toBe(2)
+    expect(form.additionalCategoryIds).toEqual([1, 3])
+    expect(modal.find(choice(2)).exists()).toBe(false)
+    await modal.get(choice(1)).setValue(false)
+    await modal.get(choice(3)).setValue(false)
+    expect(form.additionalCategoryIds).toEqual([])
+  })
+
   it('switches between all-day and specific meals without changing custom tags', async () => {
     const { form, modal } = openModal(['清淡'])
     const allDay = modal.get<HTMLInputElement>('input[aria-label="全天"]')

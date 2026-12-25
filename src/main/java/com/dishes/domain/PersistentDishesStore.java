@@ -85,28 +85,35 @@ public class PersistentDishesStore implements DishesStore {
     }
 
     @Override
-    public Dish createDish(long categoryId, String name, String imageUrl, int recommendationLevel, String description, boolean isAvailable, int sortOrder, List<String> tags, boolean soldOut) {
+    public Dish createDish(long categoryId, String name, String imageUrl, int recommendationLevel,
+                           String description, boolean isAvailable, int sortOrder, List<String> tags,
+                           boolean soldOut, List<Long> additionalCategoryIds) {
         var normalizedTags = DishTags.normalize(tags);
         extensionSchemeRegistry.ensureRegistered();
         if (finder.getCategoryExt(categoryId) == null) throw new BusinessException(BusinessErrorCode.BAD_REQUEST, "分类不存在");
         domainService.validateDishInput(name, imageUrl, recommendationLevel);
+        var extra = additionalCategories(categoryId, additionalCategoryIds);
         var id = finder.nextId("dish");
         var d = new com.dishes.extension.Dish();
         var meta = new Metadata();
         meta.setName(String.valueOf(id));
         d.setMetadata(meta);
         var spec = new com.dishes.extension.Dish.Spec();
+        spec.setAdditionalCategoryIds(extra.stream().map(Category::id).toList());
         spec.setCategoryId(categoryId); spec.setName(name == null ? "" : name.trim());
         spec.setImageUrl(domainService.trimToNull(imageUrl)); spec.setRecommendationLevel(recommendationLevel);
         spec.setDescription(domainService.trimToNull(description)); spec.setIsAvailable(isAvailable); spec.setSoldOut(soldOut);
         spec.setSortOrder(sortOrder); spec.setTags(normalizedTags); d.setSpec(spec);
         if (withIndexRepair(() -> client.create(d).block()) == null) throw new IllegalStateException("create dish failed");
         var catName = finder.categoryNameMap().getOrDefault(categoryId, "");
-        return new Dish(id, categoryId, catName, name == null ? "" : name.trim(), domainService.trimToNull(imageUrl), recommendationLevel, domainService.trimToNull(description), isAvailable, sortOrder, normalizedTags, soldOut);
+        return new Dish(id, categoryId, catName, spec.getName(), spec.getImageUrl(), recommendationLevel,
+            spec.getDescription(), isAvailable, sortOrder, normalizedTags, soldOut, false, extra);
     }
 
     @Override
-    public Dish updateDish(long id, long categoryId, String name, String imageUrl, int recommendationLevel, String description, boolean isAvailable, int sortOrder, List<String> tags, boolean soldOut) {
+    public Dish updateDish(long id, long categoryId, String name, String imageUrl, int recommendationLevel,
+                           String description, boolean isAvailable, int sortOrder, List<String> tags,
+                           boolean soldOut, List<Long> additionalCategoryIds) {
         var normalizedTags = DishTags.normalize(tags);
         extensionSchemeRegistry.ensureRegistered();
         if (finder.getCategoryExt(categoryId) == null) throw new BusinessException(BusinessErrorCode.BAD_REQUEST, "分类不存在");
@@ -114,14 +121,30 @@ public class PersistentDishesStore implements DishesStore {
         var d = finder.getDishExt(id);
         if (d == null) return null;
         var spec = d.getSpec();
-        var effectiveSoldOut = soldOut;
+        // Older clients omit this field. Only an explicit empty list clears all memberships.
+        var extra = additionalCategories(categoryId, additionalCategoryIds == null
+            ? spec.getAdditionalCategoryIds() : additionalCategoryIds);
+        spec.setAdditionalCategoryIds(extra.stream().map(Category::id).toList());
         spec.setCategoryId(categoryId); spec.setName(name == null ? "" : name.trim());
         spec.setImageUrl(domainService.trimToNull(imageUrl)); spec.setRecommendationLevel(recommendationLevel);
-        spec.setDescription(domainService.trimToNull(description)); spec.setIsAvailable(isAvailable); spec.setSoldOut(effectiveSoldOut);
+        spec.setDescription(domainService.trimToNull(description)); spec.setIsAvailable(isAvailable); spec.setSoldOut(soldOut);
         spec.setSortOrder(sortOrder); spec.setTags(normalizedTags);
         if (withIndexRepair(() -> client.update(d).block()) == null) throw new IllegalStateException("update dish failed");
         var catName = finder.categoryNameMap().getOrDefault(categoryId, "");
-        return new Dish(id, categoryId, catName, name == null ? "" : name.trim(), domainService.trimToNull(imageUrl), recommendationLevel, domainService.trimToNull(description), isAvailable, sortOrder, normalizedTags, effectiveSoldOut);
+        var hasRecipe = isAvailable && spec.getRecipeJson() != null && !spec.getRecipeJson().isBlank();
+        return new Dish(id, categoryId, catName, spec.getName(), spec.getImageUrl(), recommendationLevel,
+            spec.getDescription(), isAvailable, sortOrder, normalizedTags, soldOut, hasRecipe, extra);
+    }
+
+    private List<Category> additionalCategories(long primaryId, List<Long> requested) {
+        if (requested == null || requested.isEmpty()) return List.of();
+        var ids = new java.util.HashSet<>(requested);
+        ids.remove(primaryId);
+        var extra = finder.listCategories().stream().filter(c -> ids.contains(c.id())).toList();
+        if (extra.size() != ids.size()) {
+            throw new BusinessException(BusinessErrorCode.BAD_REQUEST, "附加分类不存在，请刷新后重试");
+        }
+        return extra;
     }
 
     @Override

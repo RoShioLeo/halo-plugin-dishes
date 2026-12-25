@@ -53,7 +53,8 @@ public class AdminApiController extends ApiExceptionHandler {
             req.isAvailable(),
             req.sortOrder(),
             req.tags(),
-            req.soldOut()
+            req.soldOut(),
+            req.additionalCategoryIds()
         ));
     }
 
@@ -69,7 +70,8 @@ public class AdminApiController extends ApiExceptionHandler {
             req.isAvailable(),
             req.sortOrder(),
             req.tags(),
-            req.soldOut()
+            req.soldOut(),
+            req.additionalCategoryIds()
         ));
     }
 
@@ -116,7 +118,8 @@ public class AdminApiController extends ApiExceptionHandler {
         boolean isAvailable,
         int sortOrder,
         List<String> tags,
-        boolean soldOut
+        boolean soldOut,
+        List<Long> additionalCategoryIds
     ) {
         public DishUpsertReq {
             if (name == null) name = "";

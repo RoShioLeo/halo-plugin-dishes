@@ -4,6 +4,7 @@ import { VButton, VModal, VSwitch } from '@halo-dev/components'
 
 type DishForm = {
   categoryId: number
+  additionalCategoryIds: number[]
   name: string
   imageUrl: string
   recommendationLevel: number
@@ -40,6 +41,20 @@ const emit = defineEmits<{
 }>()
 
 const title = computed(() => (props.mode === 'create' ? '新建菜品' : '编辑菜品'))
+const additionalOptions = computed(() =>
+  categoryOptions.value.filter(option => option.value !== form.value.categoryId),
+)
+
+function changePrimary(event: Event) {
+  const next = Number((event.target as HTMLSelectElement).value)
+  const previous = form.value.categoryId
+  if (next === previous) return
+  // Promoting a secondary category keeps both existing menu entries.
+  form.value.additionalCategoryIds = form.value.additionalCategoryIds.map(id =>
+    id === next ? previous : id,
+  )
+  form.value.categoryId = next
+}
 const inStock = computed({
   get: () => !form.value.soldOut,
   set: (value: boolean) => {
@@ -143,12 +158,14 @@ watch(
       </div>
 
       <div class="plugin-field">
-        <label class="plugin-label" for="dish-category">分类</label>
+        <label class="plugin-label" for="dish-category">主分类</label>
         <div class="plugin-select-wrap">
           <select
             id="dish-category"
-            v-model.number="form.categoryId"
+            :value="form.categoryId"
+            :disabled="saving"
             class="plugin-control plugin-select"
+            @change="changePrimary"
           >
             <option v-for="o in categoryOptions" :key="o.value" :value="o.value">
               {{ o.label }}
@@ -156,6 +173,21 @@ watch(
           </select>
         </div>
         <p v-if="errors.categoryId" class="plugin-error">{{ errors.categoryId }}</p>
+      </div>
+
+      <div v-if="additionalOptions.length" class="plugin-field">
+        <span id="dish-additional-label" class="plugin-label plugin-label--plain">附加分类（可多选）</span>
+        <div class="plugin-category-options" role="group" aria-labelledby="dish-additional-label">
+          <label v-for="option in additionalOptions" :key="option.value" class="plugin-meal-option">
+            <input
+              v-model="form.additionalCategoryIds"
+              type="checkbox"
+              :value="option.value"
+              :disabled="saving"
+            />
+            {{ option.label }}
+          </label>
+        </div>
       </div>
 
       <div class="plugin-grid-2">
@@ -423,6 +455,22 @@ watch(
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.plugin-category-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.25rem, 1fr));
+  gap: 0.5rem;
+  max-height: 10rem;
+  overflow-y: auto;
+  padding: 0.125rem;
+}
+.plugin-category-options label {
+  min-height: 2rem;
+  overflow-wrap: anywhere;
+}
+.plugin-category-options input {
+  flex-shrink: 0;
 }
 
 .plugin-meal-options {

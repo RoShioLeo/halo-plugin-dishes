@@ -50,8 +50,11 @@ class DishStockPersistenceTest {
         when(finder.categoryNameMap()).thenReturn(Map.of(1L, "家常"));
         when(client.create(any(Dish.class))).thenAnswer(call -> Mono.just((Dish) call.getArgument(0)));
         var store = new PersistentDishesStore(client, registry, finder, new PersistentDishesDomainService());
-        var created = store.createDish(1, "测试菜", "/dish.jpg", 5, "描述", true, 0, List.of("午餐"), true);
+        when(finder.listCategories()).thenReturn(List.of(new DishesStore.Category(2L, "时蔬", "veg", 2)));
+        var created = store.createDish(1, "测试菜", "/dish.jpg", 5, "描述", true, 0, List.of("午餐"), true, List.of(1L, 2L, 2L));
         var saved = ArgumentCaptor.forClass(Dish.class); verify(client).create(saved.capture());
+        assertEquals(List.of(2L), saved.getValue().getSpec().getAdditionalCategoryIds());
+        assertEquals("时蔬", created.additionalCategories().getFirst().name());
         assertEquals(true, saved.getValue().getSpec().getSoldOut());
         assertEquals(true, saved.getValue().getSpec().getIsAvailable());
         assertTrue(created.soldOut());
@@ -73,8 +76,33 @@ class DishStockPersistenceTest {
         when(finder.categoryNameMap()).thenReturn(Map.of(1L, "家常"));
         when(client.update(any(Dish.class))).thenAnswer(call -> Mono.just((Dish) call.getArgument(0)));
         var store = new PersistentDishesStore(client, registry, finder, new PersistentDishesDomainService());
-        var restored = store.updateDish(7, 1, "已恢复", "/dish.jpg", 5, "新描述", true, 0, List.of("午餐"), false);
+        var restored = store.updateDish(7, 1, "已恢复", "/dish.jpg", 5, "新描述", true, 0, List.of("午餐"), false, null);
         assertFalse(restored.soldOut()); assertEquals(false, existing.getSpec().getSoldOut());
+    }
+
+    @Test
+    void additionalCategoryUpdatesPreserveRecipeAndDistinguishOmissionFromClear() {
+        var finder = mock(PersistentDishesFinder.class);
+        var existing = dish(false);
+        var spec = existing.getSpec();
+        spec.setRecipeJson("{\"steps\":[]}");
+        spec.setAdditionalCategoryIds(List.of(2L));
+        when(finder.getDishExt(7)).thenReturn(existing);
+        when(finder.getCategoryExt(anyLong())).thenReturn(category());
+        when(finder.listCategories()).thenReturn(List.of(
+            new DishesStore.Category(1, "家常", "home", 0), new DishesStore.Category(2, "时蔬", "veg", 1)));
+        when(client.update(any(Dish.class))).thenReturn(Mono.just(existing));
+        var store = new PersistentDishesStore(client, registry, finder, new PersistentDishesDomainService());
+        assertThrows(com.dishes.api.BusinessException.class, () ->
+            store.updateDish(7, 1, "未保存", "", 3, "", true, 0, List.of(), false, List.of(999L)));
+        verify(client, never()).update(any(Dish.class));
+        store.updateDish(7, 1, "更名", "", 3, "", true, 0, List.of(), false, null);
+        assertEquals(List.of(2L), spec.getAdditionalCategoryIds());
+        store.updateDish(7, 2, "更名", "", 3, "", true, 0, List.of(), false, List.of(1L, 2L));
+        assertEquals(List.of(1L), spec.getAdditionalCategoryIds());
+        store.updateDish(7, 2, "更名", "", 3, "", true, 0, List.of(), false, List.of());
+        assertTrue(spec.getAdditionalCategoryIds().isEmpty());
+        assertEquals("{\"steps\":[]}", spec.getRecipeJson());
     }
 
     private static DishCategory category() {

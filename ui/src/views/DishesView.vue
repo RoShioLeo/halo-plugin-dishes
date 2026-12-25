@@ -27,6 +27,7 @@ type Dish = {
   id: number
   categoryId: number
   categoryName: string
+  additionalCategories?: Category[]
   name: string
   imageUrl?: string | null
   recommendationLevel: number
@@ -76,6 +77,7 @@ const categorySaving = ref(false)
 
 const dishForm = reactive({
   categoryId: 0,
+  additionalCategoryIds: [] as number[],
   name: '',
   imageUrl: '',
   recommendationLevel: 3,
@@ -112,10 +114,14 @@ const categoryOptions = computed(() =>
   sortedCategories.value.map((c) => ({ value: c.id, label: c.name })),
 )
 
+function categoryIds(dish: Dish) {
+  return new Set([dish.categoryId, ...(dish.additionalCategories ?? []).map(c => c.id)])
+}
+
 const categoryCountMap = computed(() => {
   const map = new Map<number, number>()
   dishes.value.forEach((d) => {
-    map.set(d.categoryId, (map.get(d.categoryId) ?? 0) + 1)
+    for (const id of categoryIds(d)) map.set(id, (map.get(id) ?? 0) + 1)
   })
   return map
 })
@@ -172,7 +178,7 @@ const filteredDishes = computed(() => {
     .slice()
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0) || a.id - b.id)
     .filter((d) => {
-      if (selectedCategoryId.value != null && d.categoryId !== selectedCategoryId.value)
+      if (selectedCategoryId.value != null && !categoryIds(d).has(selectedCategoryId.value))
         return false
       if (keyword && !d.name.toLowerCase().includes(keyword)) return false
       if (avail === 'on' && !d.isAvailable) return false
@@ -311,6 +317,7 @@ function openCreateDish() {
   dishModalMode.value = 'create'
   editingDishId.value = null
   dishForm.categoryId = selectedCategoryId.value ?? categoryOptions.value[0]?.value ?? 0
+  dishForm.additionalCategoryIds = []
   dishForm.name = ''
   dishForm.imageUrl = ''
   dishForm.recommendationLevel = 3
@@ -332,6 +339,7 @@ function openEditDish(d: Dish) {
   dishModalMode.value = 'edit'
   editingDishId.value = d.id
   dishForm.categoryId = d.categoryId
+  dishForm.additionalCategoryIds = [...categoryIds(d)].filter(id => id !== d.categoryId)
   dishForm.name = d.name
   dishForm.imageUrl = d.imageUrl ?? ''
   dishForm.recommendationLevel = d.recommendationLevel ?? 3
@@ -374,7 +382,7 @@ async function saveDish() {
   const name = dishForm.name.trim()
   resetDishErrors()
   if (!name) dishErrors.name = '请填写菜品名称'
-  if (!dishForm.categoryId) dishErrors.categoryId = '请选择分类'
+  if (!dishForm.categoryId) dishErrors.categoryId = '请选择主分类'
   const rl = Number(dishForm.recommendationLevel)
   if (!Number.isFinite(rl) || rl < 1 || rl > 5) dishErrors.recommendationLevel = '推荐等级需为 1-5'
   dishForm.tags = [...new Set(dishForm.tags.map((tag) => tag.trim()).filter(Boolean))]
@@ -390,6 +398,7 @@ async function saveDish() {
   try {
     const payload = {
       categoryId: Number(dishForm.categoryId),
+      additionalCategoryIds: [...dishForm.additionalCategoryIds],
       name,
       imageUrl: dishForm.imageUrl.trim() || null,
       recommendationLevel: Number(dishForm.recommendationLevel) || 3,
@@ -711,7 +720,7 @@ watch(
                 <colgroup>
                   <col class=":uno: w-12" />
                   <col class=":uno: min-w-[14rem] w-56" />
-                  <col class=":uno: w-24" />
+                  <col class=":uno: w-32" />
                   <col class=":uno: w-30" />
                   <col class=":uno: w-36" />
                   <col class=":uno: w-42" />
@@ -768,7 +777,12 @@ watch(
                         </div>
                       </div>
                     </td>
-                    <td class="dish-meta :uno: px-3 py-3">{{ d.categoryName }}</td>
+                    <td class=":uno: px-3 py-3">
+                      <span class="dish-name" title="主分类">{{ d.categoryName }}</span>
+                      <div v-if="d.additionalCategories?.length" class="dish-meta :uno: text-xs" title="附加分类">
+                        {{ d.additionalCategories.map(c => c.name).join(' / ') }}
+                      </div>
+                    </td>
                     <td class=":uno: px-3 py-3 text-amber-500 tracking-wide">
                       {{ '★'.repeat(Math.max(1, Math.min(5, d.recommendationLevel || 1))) }}
                     </td>
