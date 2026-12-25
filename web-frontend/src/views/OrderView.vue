@@ -698,7 +698,7 @@ onUnmounted(() => { persistDraft(); autosave.dispose(); identityResolve?.(false)
         </div>
         <button type="button" class="k-shared-fab" :aria-label="`查看点餐单，共 ${sharedDishCount} 道菜`" :aria-expanded="sharedOpen" aria-controls="k-shared-drawer" title="查看点餐单" @click="openShared">
           <KitchenIcon name="group-line" :size="24" />
-          <span class="k-shared-fab__count" aria-hidden="true">{{ sharedDishCount > 99 ? '99+' : sharedDishCount }}</span>
+          <span v-if="sharedDishCount > 0" class="k-shared-fab__count" aria-hidden="true">{{ sharedDishCount > 99 ? '99+' : sharedDishCount }}</span>
         </button>
         <Teleport to="body">
           <Transition name="k-shared-drawer">

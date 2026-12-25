@@ -193,9 +193,26 @@ button:not(:disabled) { cursor: pointer; }
 .k-save-button { width: 100%; min-height: 48px; }
 .k-restore-link { justify-content: center; font-size: var(--ls-label-font-size); }
 .k-shared-panel { min-width: 0; }
-.k-shared-fab { position: fixed; right: max(32px, calc((100vw - 1088px) / 2 + 32px)); bottom: max(32px, env(safe-area-inset-bottom)); z-index: 40; display: flex; width: 56px; height: 56px; align-items: center; justify-content: center; border: 0; border-radius: 50%; color: var(--ls-action-ink); background: var(--ls-action); box-shadow: 0 4px 16px rgb(0 0 0 / 12%); }
+.k-shared-fab { position: fixed; right: 32px; bottom: max(32px, env(safe-area-inset-bottom)); z-index: 40; display: flex; width: 56px; height: 56px; align-items: center; justify-content: center; border: 0; border-radius: 50%; color: var(--ls-action-ink); background: var(--ls-action); box-shadow: 0 4px 16px rgb(0 0 0 / 12%); }
 .k-shared-fab svg { width: 24px; height: 24px; }
-.k-shared-fab__count { position: absolute; top: -4px; right: -4px; display: flex; min-width: 24px; height: 24px; align-items: center; justify-content: center; padding: 0 4px; border: 2px solid var(--ls-paper); border-radius: var(--ls-radius-dialog); color: var(--ls-ink); background: var(--ls-accent-soft); font-size: var(--ls-label-font-size); font-weight: 500; font-variant-numeric: tabular-nums; }
+.k-shared-fab__count {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: 2px solid var(--ls-paper);
+  border-radius: var(--ls-radius-dialog);
+  color: var(--ls-paper);
+  background: var(--ls-brand-accent);
+  font-size: var(--ls-label-font-size);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
 .k-drawer-root { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: flex-end; }
 .k-drawer-backdrop { position: absolute; inset: 0; border: 0; background: var(--ls-overlay); }
 .k-drawer-panel { position: relative; z-index: 1; display: flex; flex-direction: column; width: min(480px, 100%); height: 100dvh; max-height: 100dvh; padding: 0; overflow: hidden; background: var(--ls-paper); color: var(--ls-ink); box-shadow: -8px 0 32px rgb(0 0 0 / 8%); }
@@ -429,7 +446,10 @@ button:not(:disabled) { cursor: pointer; }
 .k-wide-submit { display: none; }
 .k-mobile-submit { display: inline-flex; }
 @media (min-width: 960px) {
-  .k-own-footer { padding-right: 64px; }
+  /* Use the outer gutter first, reserving only the missing space beside the order form. */
+  .k-order-content { --k-side-space: max(0px, (100vw - var(--ls-tool-content-width)) / 2); }
+  .k-own-panel { margin-right: max(0px, 56px - var(--k-side-space)); }
+  .k-shared-fab { right: max(16px, var(--k-side-space) - 40px); }
   .k-wide-submit { display: inline-flex; }
   .k-mobile-submit { display: none; }
 }
