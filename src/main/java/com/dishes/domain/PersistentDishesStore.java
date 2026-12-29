@@ -6,6 +6,8 @@ import com.dishes.api.BusinessException;
 import com.dishes.domain.finder.PersistentDishesFinder;
 import com.dishes.domain.service.PersistentDishesDomainService;
 import com.dishes.domain.service.DishTags;
+import com.dishes.domain.service.RecipeDocument;
+import org.springframework.dao.OptimisticLockingFailureException;
 import com.dishes.extension.DishCategory;
 import java.util.List;
 import java.util.function.Supplier;
@@ -82,6 +84,35 @@ public class PersistentDishesStore implements DishesStore {
         var dish = finder.getDishExt(dishId);
         if (dish == null || Boolean.FALSE.equals(dish.getSpec().getIsAvailable())) return null;
         return dish.getSpec().getRecipeJson();
+    }
+
+    private com.dishes.extension.Dish requireDish(long id) {
+        var dish = finder.getDishExt(id);
+        if (dish == null) throw new BusinessException(BusinessErrorCode.NOT_FOUND, "菜品已不存在");
+        return dish;
+    }
+
+    @Override
+    public RecipeDocument recipeForEditing(long dishId) {
+        return RecipeDocument.from(requireDish(dishId));
+    }
+
+    @Override
+    public RecipeDocument saveRecipe(long dishId, RecipeDocument draft) {
+        var dish = requireDish(dishId);
+        if (!dish.getMetadata().getVersion().toString().equals(draft.version())) throw recipeConflict();
+        dish.getSpec().setRecipeJson(draft.encode());
+        try {
+            var saved = withIndexRepair(() -> client.update(dish).block());
+            if (saved == null) throw new IllegalStateException("update recipe failed");
+            return RecipeDocument.from(saved);
+        } catch (OptimisticLockingFailureException ex) {
+            throw recipeConflict();
+        }
+    }
+
+    private static BusinessException recipeConflict() {
+        return new BusinessException(BusinessErrorCode.CONFLICT, "这道菜已被更新。请先复制修改内容，重新打开菜谱后再保存");
     }
 
     @Override

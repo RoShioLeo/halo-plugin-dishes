@@ -787,6 +787,68 @@ describe('atomic shared kitchen draft', () => {
 })
 
 describe('dish tags', () => {
+  it('edits only the recipe and keeps tables, metadata and an unsaved conflict draft', async () => {
+    const recipe = {
+      ingredients: [{ type: 'bullet', text: '番茄', nested: true }],
+      quantity: [{ type: 'table', rows: [['食材', '克'], ['番茄', '50']] }],
+      steps: [{ type: 'heading', text: '准备' }, { type: '1', text: '切块' }],
+      tips: [], source: '私厨', level: 3, imported: true,
+    }
+    mocks.get.mockImplementation(async (path: string) => path === '/dishes/7/recipe'
+      ? { version: '7', recipe: clone(recipe) }
+      : { items: [{ id: 7, name: '番茄', categoryId: 7, hasRecipe: true, isAvailable: true, tags: [] }] })
+    wrapper = mount(DishesView, {
+      global: { stubs: { CategoryList: true, CategoryEditingModal: true, AttachmentSelectorModal: true } },
+    })
+    await flushPromises()
+    await button(wrapper, '编辑菜谱').trigger('click')
+    await flushPromises()
+    const editor = wrapper.get('.recipe-editor')
+    await editor.get('[aria-label="步骤 2"]').setValue('切片')
+    await button(editor, '食材').trigger('click')
+    await editor.get('[aria-label="用量 表格 2 行 2 列"]').setValue('60')
+    mocks.put.mockRejectedValueOnce(new Error('版本冲突')).mockResolvedValueOnce({ version: '8', recipe })
+    await button(wrapper, '保存菜谱').trigger('click')
+    await flushPromises()
+    expect(editor.get('[role="alert"]').text()).toContain('版本冲突')
+    await button(editor, '做法').trigger('click')
+    expect((editor.get('[aria-label="步骤 2"]').element as HTMLTextAreaElement).value).toBe('切片')
+    await button(wrapper, '保存菜谱').trigger('click')
+    await flushPromises()
+    const changed = clone(recipe)
+    changed.steps[1]!.text = '切片'
+    changed.quantity[0]!.rows[1]![1] = '60'
+    expect(mocks.put).toHaveBeenLastCalledWith('/dishes/7/recipe', { version: '7', recipe: changed })
+    expect(wrapper.find('.recipe-editor').exists()).toBe(false)
+  })
+
+  it('creates a recipe from the list and blocks a blank step', async () => {
+    mocks.get.mockImplementation(async (path: string) => path === '/dishes/8/recipe'
+      ? { version: '3', recipe: null }
+      : { items: [{ id: 8, name: '茶', categoryId: 8, isAvailable: true, tags: [] }] })
+    wrapper = mount(DishesView, {
+      global: { stubs: { CategoryList: true, CategoryEditingModal: true, AttachmentSelectorModal: true } },
+    })
+    await flushPromises()
+    await button(wrapper, '添加菜谱').trigger('click')
+    await flushPromises()
+    const editor = wrapper.get('.recipe-editor')
+    await editor.get('[aria-label="步骤 1"]').setValue('  ')
+    await button(wrapper, '保存菜谱').trigger('click')
+    expect(editor.get('[role="alert"]').text()).toContain('做法步骤')
+    await editor.get('[aria-label="步骤 1"]').setValue('泡茶')
+    await button(editor, '添加步骤').trigger('click')
+    await editor.get('[aria-label="步骤 2"]').setValue('烧水')
+    await editor.get('[aria-label="步骤 2 的操作"]').trigger('click')
+    await button(editor, '上移').trigger('click')
+    const r = { steps: [{type:'1', text:'烧水'}, {type:'2', text:'泡茶'}], quantity: [], ingredients: [], tips: [] }
+    mocks.put.mockResolvedValueOnce({version: '4', recipe: r})
+    await button(wrapper, '保存菜谱').trigger('click')
+    await flushPromises()
+    expect(mocks.put).toHaveBeenLastCalledWith('/dishes/8/recipe', {version: '3', recipe: r})
+    expect(wrapper.get('.recipe-action').text()).toBe('编辑菜谱')
+  })
+
   it('shows empty and complete meal selections as all-day while keeping custom tags separate', async () => {
     mocks.get.mockImplementation(async (path: string) =>
       path === '/categories'

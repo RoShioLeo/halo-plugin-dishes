@@ -1,5 +1,6 @@
 package com.dishes.domain;
 
+import com.dishes.domain.service.RecipeDocument;
 import java.util.List;
 
 public interface DishesStore {
@@ -22,6 +23,8 @@ public interface DishesStore {
 
     List<Dish> listDishes(Long categoryId);
     default String recipeJson(long dishId) { return null; }
+    RecipeDocument recipeForEditing(long dishId);
+    RecipeDocument saveRecipe(long dishId, RecipeDocument draft);
     Dish createDish(long categoryId, String name, String imageUrl, int recommendationLevel,
                     String description, boolean isAvailable, int sortOrder, List<String> tags,
                     boolean soldOut, List<Long> additionalCategoryIds);

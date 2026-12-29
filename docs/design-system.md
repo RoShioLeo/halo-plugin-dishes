@@ -28,6 +28,8 @@
 
 公开前台通过 `web-frontend/src/styles/main.css` 与对应 Vue 组件接入。Console 页面通过 `ui/src/` 使用 Halo 组件，主题扩展只适配明确容器。
 
+菜谱编辑器位于 `web-frontend/src/recipes/editor/`，前台沿用菜谱弹窗，Console 使用 Halo 的 VModal 和 VButton。两处共用做法、食材、小贴士和资料表单。窄屏只允许表格在内容区内横向滚动，保存按钮留在弹窗底部。
+
 插件独立安装时具备完整默认颜色与品牌字重。`design/tokens.json` 是主题设计数据的同步快照，`design/generate.mjs` 生成公开页面与 Console 的 CSS；构建执行 `node design/generate.mjs --project kitchen --check`。工作区通过 `node scripts/sync-design-tokens.mjs` 同步三个仓库。
 
 生成的 CSS 不手动修改。本轮保持 1.2.1，后续样式修改保持届时的语义版本，可用 build 提前上线，修正记录累计到下次正式 Release。

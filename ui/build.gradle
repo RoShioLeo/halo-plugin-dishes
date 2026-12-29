@@ -15,6 +15,8 @@ tasks.register('pnpmBuild', PnpmTask) {
     args = ['build']
     dependsOn tasks.named('pnpmInstall')
     inputs.dir(layout.projectDirectory.dir('src'))
+    inputs.dir(rootProject.layout.projectDirectory.dir('web-frontend/src/recipes/editor'))
+    dependsOn ':web-frontend:pnpmInstall'
     inputs.files(fileTree(
         dir: layout.projectDirectory,
         includes: ['*.cjs', '*.ts', '*.js', '*.json', '*.yaml']))
@@ -27,6 +29,7 @@ tasks.register('pnpmCheck', PnpmTask) {
     group = 'verification'
     description = 'Run unit tests for the UI project using pnpm'
     args = ['test:unit', '--run']
+    dependsOn ':web-frontend:pnpmInstall'
     dependsOn tasks.named('pnpmInstall')
 }
 

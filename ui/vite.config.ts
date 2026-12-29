@@ -10,6 +10,7 @@ export default viteConfig({
   vite: {
     plugins: [Icons({ compiler: 'vue3' })],
     resolve: {
+      dedupe: ['vue'],
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },

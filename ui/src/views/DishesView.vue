@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import {
   Dialog,
   IconAddCircle,
@@ -10,6 +10,7 @@ import {
   VDropdownItem,
   VEmpty,
   VLoading,
+  VModal,
   VPageHeader,
   VPagination,
   VSpace,
@@ -19,6 +20,8 @@ import { deleteData, getApiErrorMessage, getData, postData, putData } from '@/ap
 import CategoryList from '@/components/CategoryList.vue'
 import CategoryEditingModal from '@/components/CategoryEditingModal.vue'
 import DishEditingModal from '@/components/DishEditingModal.vue'
+import RecipeEditor from '../../../web-frontend/src/recipes/editor/RecipeEditor.vue'
+import type { RecipeDocument, RecipeRequest } from '../../../web-frontend/src/recipes/editor/model'
 import RiRestaurant2Line from '~icons/ri/restaurant-2-line'
 import RiCheckLine from '~icons/ri/check-line'
 import RiCloseLine from '~icons/ri/close-line'
@@ -34,6 +37,7 @@ type Dish = {
   description?: string | null
   isAvailable: boolean
   soldOut?: boolean
+  hasRecipe?: boolean
   sortOrder: number
   tags: string[]
 }
@@ -66,6 +70,39 @@ const dishModalOpen = ref(false)
 const dishModalMode = ref<'create' | 'edit'>('create')
 const editingDishId = ref<number | null>(null)
 const dishSaving = ref(false)
+const recipeDish = ref<Dish>()
+const recipeVisible = ref(false)
+const editor = ref<InstanceType<typeof RecipeEditor>>()
+const requestRecipe: RecipeRequest = async (id, changes) => {
+  const path = `/dishes/${id}/recipe`
+  try {
+    return await (changes ? putData<RecipeDocument>(path, changes) : getData<RecipeDocument>(path))
+  } catch (e) {
+    throw new Error(getApiErrorMessage(e, '菜谱暂时无法访问，请重试'))
+  }
+}
+
+function openRecipe(dish: Dish) {
+  recipeDish.value = dish
+  recipeVisible.value = true
+}
+
+function closeRecipe() {
+  if (editor.value && !editor.value.canClose()) {
+    // Halo closes the overlay before emitting close. Keep the same draft mounted.
+    nextTick(() => { recipeVisible.value = !!recipeDish.value })
+    return
+  }
+  recipeVisible.value = false
+  recipeDish.value = undefined
+}
+
+function recipeSaved() {
+  if (recipeDish.value) recipeDish.value.hasRecipe = true
+  recipeVisible.value = false
+  recipeDish.value = undefined
+  Toast.success('菜谱已保存')
+}
 const attachmentModalOpen = ref(false)
 const checkedAll = ref(false)
 const selectedDishIds = ref<Set<number>>(new Set())
@@ -573,6 +610,16 @@ watch(
 </script>
 
 <template>
+  <VModal v-model:visible="recipeVisible" :title="'编辑菜谱 · ' + (recipeDish?.name ?? '')"
+    :width="620" height="min(80dvh, 640px)" :layer-closable="false" @close="closeRecipe">
+    <RecipeEditor v-if="recipeDish" ref="editor" :key="recipeDish.id" :id="recipeDish.id" :request="requestRecipe" @saved="recipeSaved" />
+    <template v-if="recipeDish" #footer>
+      <VSpace>
+        <VButton :disabled="editor?.saving" @click="closeRecipe">取消</VButton>
+        <VButton type="primary" :disabled="!editor?.canSave" :loading="editor?.saving" @click="editor?.save()">保存菜谱</VButton>
+      </VSpace>
+    </template>
+  </VModal>
   <DishEditingModal
     :visible="dishModalOpen"
     :mode="dishModalMode"
@@ -773,7 +820,11 @@ watch(
                         </div>
                         <div class=":uno: min-w-0">
                           <p class="dish-name :uno: truncate text-sm font-medium">{{ d.name }}</p>
-                          <p class="dish-meta :uno: text-xs">ID {{ d.id }}</p>
+                          <div class="dish-meta :uno: text-xs">
+                            ID {{ d.id }}
+                            <button type="button" class="recipe-action" :aria-label="d.name + '的菜谱'"
+                              @click="openRecipe(d)">{{ d.hasRecipe ? '编辑菜谱' : d.isAvailable ? '添加菜谱' : '管理菜谱' }}</button>
+                          </div>
                         </div>
                       </div>
                     </td>
@@ -845,6 +896,18 @@ watch(
 </template>
 
 <style scoped>
+.recipe-action {
+  margin-left: 8px;
+  padding: 0;
+  color: var(--ls-link);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+}
+.recipe-action:hover { text-decoration: underline; }
+.recipe-action:focus-visible { outline: 2px solid var(--ls-focus-ring); outline-offset: 2px; }
 .dish-boolean {
   display: inline-flex;
   align-items: center;

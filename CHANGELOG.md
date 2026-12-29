@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+- Let chefs add and edit recipes from the public recipe dialog and the console dish list. Keep ingredient lists, tables, grouped steps and attribution intact. Reject stale edits without losing the draft.
+
 ## 1.3.1
 
 - Manage additional categories in the dish editor. Include every membership in category filters and counts without duplicating dishes.

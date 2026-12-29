@@ -1,4 +1,6 @@
 
+import type { RecipeDocument } from '../recipes/editor/model'
+
 function apiBase(): string {
   return ''
 }
@@ -102,6 +104,23 @@ export async function apiPost<T>(path: string, body: unknown): Promise<T> {
   }
 
   return (json as { data: T }).data
+}
+
+// Administrative edits always use the signed-in Halo session, never the shared access token.
+export async function requestRecipe(id: number, changes?: RecipeDocument) {
+  const headers: Record<string, string> = { Accept: 'application/json' }
+  if (changes) {
+    const csrf = await loadCsrfMetadata()
+    headers[csrf.headerName] = csrf.token
+    headers['Content-Type'] = 'application/json'
+  }
+  const result = await fetch(`/apis/plugins/dishes/admin/dishes/${id}/recipe`, {
+    method: changes ? 'PUT' : 'GET', headers, credentials: 'same-origin', cache: 'no-store',
+    body: changes ? JSON.stringify(changes) : undefined,
+  })
+  const { json, parseNote } = await readJsonBody(result)
+  if (!result.ok || !isOkEnvelope(json)) throw toApiError(result, json, parseNote)
+  return json.data as RecipeDocument
 }
 
 function isOkEnvelope(v: unknown): v is { ok: true; data: unknown } {
