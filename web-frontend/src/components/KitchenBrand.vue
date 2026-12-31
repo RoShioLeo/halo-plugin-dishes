@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { getPublicBrandSubtitle, getPublicBrandTitle } from '@/utils/publicBranding'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
-import lemonUrl from '@/assets/lemon.svg'
+
 const customLogo = (window as unknown as { __DISHES_PUBLIC_LOGO__?: string }).__DISHES_PUBLIC_LOGO__
-const logo = computed(() => resolveMediaUrl(customLogo?.trim() || lemonUrl))
+const logo = resolveMediaUrl(customLogo) || `${import.meta.env.BASE_URL}chef-hat.svg`
 </script>
 
 <template>

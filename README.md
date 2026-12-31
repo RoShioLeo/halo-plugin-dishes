@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="LemonSlice 柠檬切片" width="80" src="./web-frontend/src/assets/lemon.svg">
+  <img alt="柠檬私厨 · 厨师帽" width="80" src="./web-frontend/public/chef-hat.svg">
   <h1>柠檬私厨 · LemonSlice Kitchen</h1>
   <p>基于 Halo 的共享点菜与厨房菜单插件。</p>
 </div>
@@ -36,7 +36,7 @@
 点菜页可见时每 10 秒同步共享内容，也支持手动刷新；同步保留正在编辑的输入。
 桌面与手机均可通过带数量徽标的悬浮入口，打开共享点菜抽屉查看大家的选择、调整待提交菜品的份数。
 
-界面使用柠檬图标、系统无衬线字体、留白、细分隔线和柠檬金，
+界面使用厨师帽标识、系统无衬线字体、留白、细分隔线和柠檬金，
 支持浅色、深色及跟随系统，并与 LemonSlice 博客共用外观选择。
 后台保留 Halo 的管理布局与表单习惯。页脚标识为 `LemonSlice Edition`。
 

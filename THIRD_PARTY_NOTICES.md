@@ -38,4 +38,4 @@ Inventory prepared on 2026-11-05 for the LemonSlice fork.
 
 ## Lucide
 
-通用操作图标取自 [Lucide](https://lucide.dev/) 1.96.0，调整了尺寸和线宽。完整许可和署名见 [third-party-licenses/lucide-LICENSE.txt](third-party-licenses/lucide-LICENSE.txt)。
+通用操作图标取自 [Lucide](https://lucide.dev/) 1.96.0，调整了尺寸和线宽。私厨标识使用同版本的 chef-hat，增加暖色填充和金色帽沿。完整许可和署名见 [third-party-licenses/lucide-LICENSE.txt](third-party-licenses/lucide-LICENSE.txt)。

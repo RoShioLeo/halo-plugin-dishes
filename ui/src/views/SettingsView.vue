@@ -281,7 +281,7 @@ onMounted(() => {
                   </VButton>
                 </div>
               </div>
-              <p class="settings-hint">未设置时前台将继续使用默认图标。</p>
+              <p class="settings-hint">留空使用厨师帽图标。</p>
             </div>
 
             <div class="settings-field">

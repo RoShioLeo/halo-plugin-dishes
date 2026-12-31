@@ -10,7 +10,7 @@ spec:
   author:
     name: RoShioLeo
     website: https://www.lemonslice.cloud
-  logo: logo.svg
+  logo: chef-hat.svg
   homepage: https://github.com/RoShioLeo/halo-plugin-dishes#readme
   repo: https://github.com/RoShioLeo/halo-plugin-dishes
   issues: https://github.com/RoShioLeo/halo-plugin-dishes/issues

@@ -5,6 +5,7 @@ import { markRaw } from 'vue'
 import RiFileList3Line from '~icons/ri/file-list-3-line'
 import RiRestaurant2Line from '~icons/ri/restaurant-2-line'
 import RiSettings3Line from '~icons/ri/settings-3-line'
+import KitchenMenuIcon from './components/KitchenMenuIcon.vue'
 
 export default definePlugin({
   components: {},
@@ -22,7 +23,7 @@ export default definePlugin({
           menu: {
             name: '柠檬私厨',
             group: 'content',
-            icon: markRaw(RiRestaurant2Line),
+            icon: markRaw(KitchenMenuIcon),
             priority: 40,
           },
         },

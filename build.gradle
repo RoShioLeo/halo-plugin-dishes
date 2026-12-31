@@ -67,12 +67,13 @@ tasks.named('jar') {
 }
 
 tasks.named('processResources') {
+    from(project(':web-frontend').file('public/chef-hat.svg'))
     dependsOn project(':web-frontend').tasks.named('assemble')
     inputs.dir(project(':web-frontend').layout.projectDirectory.dir('build/dist'))
     filesMatching('templates/dishes.html') {
         def assetDigest = java.security.MessageDigest.getInstance('SHA-256')
         def assetRoot = project(':web-frontend').file('build/dist')
-        ['app.js', 'assets/index.css', 'appearance-init.js', 'lemon.svg'].each { asset ->
+        ['app.js', 'assets/index.css', 'appearance-init.js', 'chef-hat.svg'].each { asset ->
             assetDigest.update(new File(assetRoot, asset).bytes)
         }
         def assetVersion = project.version.toString() + '-' + assetDigest.digest().encodeHex().toString().take(12)
