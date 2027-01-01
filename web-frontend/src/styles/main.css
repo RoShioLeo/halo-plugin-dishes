@@ -333,7 +333,7 @@ button:not(:disabled) { cursor: pointer; }
 @media (max-width: 760px) {
   .ls-shell { --k-shell-gutter: var(--ls-page-gutter); }
   .ls-brand { padding: 32px var(--k-shell-gutter); gap: 16px; }
-  .ls-brand__logo { width: 40px; height: var(--ls-control-height); }
+  .ls-brand__logo { width: 40px; height: 40px; }
   .ls-brand h1 { font-size: var(--ls-brand-title-size); }
   .ls-brand__subtitle { font-size: var(--ls-label-font-size); }
   .k-page-content { padding-left: 16px; padding-right: 16px; }
